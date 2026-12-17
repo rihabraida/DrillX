@@ -98,7 +98,7 @@ La précision est la part des positifs prédits confirmés. Le rappel est la par
 ## Reproductibilité et intégration
 
 - **Versions & exports** conserve sur demande les scénarios dans le navigateur, pour la même origine et la même empreinte. Les différences +/− comparent les bornes exactes. Une actualisation perd les modifications non enregistrées. Le rapport HTML, le SVG vectoriel et les CSV fonctionnent hors ligne après export. L’audit JSON inclut paramètres, historique et empreintes. Conserver l’original séparément.
-- La branche `codex/s10-viewer-sampling` part de `Diagraphie` au commit `9586aeb`. Cibler **Diagraphie** pour la revue. Les boutons ouvrent un atelier séparé. Le parcours d’origine reste disponible. Cette contribution remplace l’ancien correctif de revue. Ne pas cumuler les deux.
+- La branche `feature/s10-geological-viewer-and-sampling` part de `Diagraphie` au commit `9586aeb`. Cibler **Diagraphie** pour la revue. Les boutons ouvrent un atelier séparé. Le parcours d’origine reste disponible. Cette contribution remplace l’ancien correctif de revue. Ne pas cumuler les deux.
 - Le calcul est dans `static/screening-core.mjs` et `static/sampling-core.mjs`. Le rendu vectoriel est dans `static/log-viewer.mjs`. L’interface est dans `static/sampling.mjs`. Le serveur fournit les fichiers et l’empreinte SHA-256 de l’import. Les fichiers de terrain et les exports privés restent hors de cette contribution.
 - Depuis la racine du dépôt, vérifier avec Python et Node 22. Le workflow GitHub reprend ces contrôles après publication.
 
