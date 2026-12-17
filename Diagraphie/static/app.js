@@ -718,6 +718,12 @@ $$('[data-export]').forEach(el=>el.addEventListener('click',()=>{
 }));
 $('#xyz-form').addEventListener('submit',e=>{e.preventDefault();const q=new URLSearchParams({x:$('#collar-x').value,y:$('#collar-y').value,z:$('#collar-z').value});download('xyz','?'+q);});
 window.addEventListener('beforeprint',()=>{if(state.data)preparePrint();});
+document.querySelectorAll('[data-planner]').forEach(button => button.onclick = () => {
+  if (state.dirty) return toast('Apply pending corrections before opening the sampling log.', true);
+  if (state.data && !/^S10([_. -]|$)/i.test(state.data.metadata.filename))
+    return toast('Sampling is scoped to S10. Open S10 or use the synthetic demo.', true);
+  if (state.data) window.open('/sampling.html?id=' + state.data.id, '_blank', 'noopener');
+});
 window.addEventListener('beforeunload',e=>{if(state.dirty){e.preventDefault();e.returnValue='';}});
 async function restore() {
   let id;try{id=localStorage.getItem('drillx-dataset');}catch{}

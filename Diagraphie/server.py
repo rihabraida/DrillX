@@ -5,6 +5,7 @@ import csv
 import io
 import json
 import mimetypes
+import hashlib
 import re
 import threading
 import uuid
@@ -58,6 +59,7 @@ def create(data, filename):
     if suffix not in (".tfd", ".csv"):
         raise DataError("Choose a .tfd acquisition or a measurement .csv file.")
     dataset = parse_tfd(data, filename) if suffix == ".tfd" else parse_csv(data, filename)
+    dataset["source_sha256"] = hashlib.sha256(data).hexdigest()
     dataset["id"] = uuid.uuid4().hex
     dataset["history"] = []
     apply(dataset)
@@ -224,11 +226,15 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send(bundle(dataset), content_type="application/zip", filename=name + "_results.zip")
             raise DataError("Unknown export format.")
         paths = {"/": "index.html", "/app.js": "app.js", "/phosphate.js": "phosphate.js", "/target-tracks.js": "target-tracks.js", "/styles.css": "styles.css", "/favicon.svg": "favicon.svg"}
+        for asset in ("sampling.html", "sampling.css", "sampling.mjs", "sampling-core.mjs", "log-viewer.mjs", "screening-core.mjs"):
+            paths["/" + asset] = asset
         filename = paths.get(parsed.path)
         if not filename:
             return self.send({"error": "Not found"}, 404)
         path = ROOT / "static" / filename
         mime = mimetypes.guess_type(path.name)[0] or "application/octet-stream"
+        if path.suffix == ".mjs":
+            mime = "text/javascript"
         self.send(path.read_bytes(), content_type=mime + "; charset=utf-8")
 
     def do_POST(self):
@@ -267,6 +273,9 @@ class Handler(BaseHTTPRequestHandler):
             return self.send(create(self.body(), filename), 201)
         match = re.fullmatch(r"/api/datasets/([a-f0-9]{32})/(process|spectra|preview)", parsed.path)
         if not match:
+            # Drain small requests before closing to avoid a Windows TCP reset.
+            if self.headers.get("Content-Length", "0") != "0":
+                self.body(65536)
             return self.send({"error": "Not found"}, 404)
         dataset = load(match[1])
         if match[2] == "preview":
