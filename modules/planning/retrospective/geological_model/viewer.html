@@ -1,0 +1,149 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>DrillX voxel explorer</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f4f7;font:15px system-ui;color:#203143}header{padding:18px 24px;background:white;border-bottom:1px solid #ced7df}h1{font-size:23px;margin:0 0 5px}p{margin:5px 0;line-height:1.5}main{display:grid;grid-template-columns:270px 1fr;min-height:calc(100vh - 86px);gap:1px;background:#cbd5df}aside{padding:20px;background:white}label{display:block;font-size:13px;font-weight:600;margin:19px 0 5px}select,input[type=range]{width:100%}select,button{font:inherit;padding:9px;border:1px solid #c9d2db;background:white;border-radius:5px;color:#203143}button{cursor:pointer;margin-top:12px}section{background:#f7f9fb;position:relative;min-height:550px;display:flex;flex-direction:column}canvas#scene{display:block;width:100%;height:max(440px,calc(100vh - 210px));flex:none;touch-action:none;cursor:grab}.legend{background:white;max-width:460px;padding:12px 19px;margin:0 auto 15px;border:1px solid #dde4e9;border-radius:7px;width:85%}.legend canvas{width:100%;height:15px}.ends{display:flex;justify-content:space-between;font-size:12px}.meta{font-size:12px;color:#526577}.count{font-size:19px;font-weight:650;color:#006b76}output{font-size:13px}.warning{color:#a25b10} @media(max-width:700px){main{grid-template-columns:1fr}aside{display:grid;grid-template-columns:1fr 1fr;gap:5px 20px}aside p{grid-column:1/-1}section{min-height:500px}}
+
+.viewport{position:relative;flex:none;touch-action:none}#overlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#tooltip{position:absolute;z-index:3;pointer-events:none;background:#fff;border:1px solid #b8c4cc;border-radius:7px;padding:8px 11px;box-shadow:0 3px 12px #0002;font-size:12px;line-height:1.5;white-space:pre-line;max-width:230px}
+#tooltip[hidden]{display:none}.checks{margin-top:15px;border-top:1px solid #e0e7eb;padding-top:8px}.checks label{display:flex;align-items:center;gap:8px;margin:8px 0;font-weight:500}
+.hole-key{font-size:12px;margin:10px 0;display:grid;gap:6px}.hole-key div{display:flex;align-items:center;gap:7px}.dot{border-radius:50%;width:10px;height:10px;flex:none;border:1px solid #fff;box-shadow:0 0 0 1px #a4b1ba}
+</style><style>body{background:#f7faf7;color:#1e3026}header,aside,.legend,#tooltip{background:#ffffff;color:#1e3026;border-color:#dce5df}main{background:#dce5df}section{background:#f7faf7}select,button{background:#ffffff;color:#1e3026;border-color:#c5d4ca} .meta{color:#52655c}.warning{color:#8b5d1b}.count{color:#247b50}.checks{border-color:#dce5df}</style><header><h1 id="title">DrillX · Voxel explorer</h1><p id="meta" class="meta"></p></header><main><aside>
+<div><label for="field">Displayed field</label><select id="field"></select></div>
+<div><label for="threshold">Minimum grade <output id="tv"></output></label><input type="range" id="threshold" step=".5"></div>
+<div><label for="clip">Corner cutaway <output id="cv"></output></label><input type="range" id="clip" min="0" max="100" value="36"></div>
+<div><label for="exag">Vertical exaggeration <output id="ev"></output></label><input type="range" id="exag" min="1" max="8" step=".5"></div>
+<div><button id="reset">Reset camera</button> <button id="top">Top view</button> <button id="all">Show all cells</button></div>
+<div class="checks"><label><input type="checkbox" id="axes" checked> Coordinate axes (m)</label><label><input type="checkbox" id="holes" checked> Borehole collars</label><label><input type="checkbox" id="labels"> Borehole IDs</label><label><input type="checkbox" id="others" checked> Show other / removed / test holes</label><div id="hole-key" class="hole-key"></div></div>
+<p class="count" id="count"></p><p class="meta">Drag to rotate; wheel to zoom. Cells are true axis-aligned blocks, with hidden internal faces omitted. Hover over a collar for its exact coordinates and ID. Markers are visible through the volume for inspection. Filtering changes only display, not the model.</p><p class="meta warning" id="warning"></p>
+</aside><section><div class="viewport" id="viewport"><canvas id="scene"></canvas><canvas id="overlay"></canvas><div id="tooltip" hidden></div></div><div class="legend"><p id="unit"></p><canvas width="256" height="12" id="gradient"></canvas><div class="ends"><span id="lo"></span><span id="hi"></span></div></div></section></main>
+<script>
+const data=__PAYLOAD__;
+const $=id=>document.getElementById(id), scene=$('scene'), overlay=$('overlay'), ctx=overlay.getContext('2d'), gl=scene.getContext('webgl',{antialias:true});
+$('title').textContent='DrillX · '+data.dataset[0].toUpperCase()+data.dataset.slice(1)+' voxel explorer';
+$('meta').textContent='Cell dimensions: '+data.step.join(' × ')+' m | Grid: '+data.shape.join(' × ')+' | Origin (m): '+data.origin.map(x=>x.toFixed(1)).join(', ');
+$('warning').textContent=(data.warning||'')+' '+(data.geometry||'');
+data.fields.forEach((f,i)=>$('field').add(new Option(f.label,i))); $('exag').value=data.exag;
+let yaw=-0.65,pitch=-0.48,zoom=1.0,meshCount=0,positions=[],colors=[],visibleHoles=[];
+const holeColors={initial:'#2f69ac',added:'#0b9665',holdout:'#ab62bf',retained:'#087f72',removed:'#e66b24',acquired:'#087f72',other:'#8b9aab',unknown:'#58748b'};
+const holeLabels={initial:'Initially known',added:'Selected additional hole',holdout:'Independent evaluation hole',retained:'Retained by reduction',removed:'Removed from reduced model',acquired:'Used in this estimate',other:'Other recorded collar (not acquired in replay)',unknown:'Recorded collar (membership not supplied)'};
+const collars=data.collars||[];
+$('labels').checked=collars.length<=25;
+function updateKey(){
+  const key=$('hole-key');key.replaceChildren();
+  for(const [status,color] of Object.entries(holeColors)){
+    const n=collars.filter(h=>h.status===status).length;if(!n)continue;
+    const item=document.createElement('div'),dot=document.createElement('span');dot.className='dot';dot.style.background=color;
+    item.append(dot,document.createTextNode(holeLabels[status]+' ('+n+')'));key.append(item)
+  }
+  $('others').parentElement.hidden=!collars.some(h=>['other','removed','holdout'].includes(h.status));
+}
+updateKey();
+if(!gl){$('warning').textContent='WebGL unavailable. Open blocks.vti in ParaView.';throw Error('No WebGL');}
+function shader(type,source){const s=gl.createShader(type);gl.shaderSource(s,source);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s}
+const program=gl.createProgram();
+gl.attachShader(program,shader(gl.VERTEX_SHADER,`attribute vec3 p;attribute vec3 color;uniform float yaw,pitch,zoom,aspect,exag,depthScale;varying vec3 c;void main(){vec3 q=p;q.z*=exag;float a=cos(yaw),b=sin(yaw),u=cos(pitch),v=sin(pitch);vec3 r=vec3(a*q.x-b*q.y,b*q.x+a*q.y,q.z);float y=u*r.z-v*r.y;float z=u*r.y+v*r.z;gl_Position=vec4(r.x*zoom/aspect,y*zoom,z*depthScale,1.);c=color;}`));
+gl.attachShader(program,shader(gl.FRAGMENT_SHADER,'precision mediump float;varying vec3 c;void main(){gl_FragColor=vec4(c,1.);}'));
+gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));gl.useProgram(program);
+const pb=gl.createBuffer(),cb=gl.createBuffer(),pa=gl.getAttribLocation(program,'p'),ca=gl.getAttribLocation(program,'color');
+gl.enable(gl.DEPTH_TEST);gl.clearColor(.969,.98,.969,1);
+const dirs=[[-1,0,0],[1,0,0],[0,-1,0],[0,1,0],[0,0,-1],[0,0,1]],faces=[[[0,0,0],[0,0,1],[0,1,1],[0,1,0]],[[1,0,0],[1,1,0],[1,1,1],[1,0,1]],[[0,0,0],[1,0,0],[1,0,1],[0,0,1]],[[0,1,0],[0,1,1],[1,1,1],[1,1,0]],[[0,0,0],[0,1,0],[1,1,0],[1,0,0]],[[0,0,1],[1,0,1],[1,1,1],[0,1,1]]],shade=[.82,.9,.72,.94,.65,1],tri=[0,1,2,0,2,3];
+const [nx,ny,nz]=data.shape, extent=data.shape.map((n,i)=>n*data.step[i]),scale=Math.max(...extent.slice(0,2))*.68;
+function selection(reset=false){const f=data.fields[+$('field').value];if(reset){$('threshold').min=f.range[0];$('threshold').max=f.range[1];$('threshold').value=f.grade?data.cutoff:f.range[0];}$('threshold').disabled=!f.grade;build()}
+function build(){
+ const f=data.fields[+$('field').value],lim=+$('threshold').value,cut=+$('clip').value/100,mask=new Uint8Array(nx*ny*nz),vals=new Float32Array(mask.length),keys=[];
+ $('tv').value=f.grade?lim.toFixed(1):'N/A';$('cv').value=Math.round(cut*100)+'%';$('ev').value='×'+$('exag').value;
+ for(let n=0;n<f.indices.length;n++){const index=f.indices[n],i=Math.floor(index/(ny*nz)),j=Math.floor(index/nz)%ny,k=index%nz,val=f.values[n];if(f.grade&&val<lim)continue;if(cut>0&&i>=nx*(1-cut)&&j<ny*cut&&k>=nz*(1-cut))continue;mask[index]=1;vals[index]=val;keys.push(index)}
+ positions=[];colors=[];
+ for(const index of keys){const i=Math.floor(index/(ny*nz)),j=Math.floor(index/nz)%ny,k=index%nz,frac=Math.max(0,Math.min(1,(vals[index]-f.range[0])/(f.range[1]-f.range[0]||1))),col=f.colors[Math.round(frac*255)];
+  for(let t=0;t<6;t++){const d=dirs[t],a=i+d[0],b=j+d[1],c=k+d[2];if(a>=0&&a<nx&&b>=0&&b<ny&&c>=0&&c<nz&&mask[(a*ny+b)*nz+c])continue;
+   for(const m of tri){const v=faces[t][m];positions.push(((i+v[0])*data.step[0]-extent[0]/2)/scale,((j+v[1])*data.step[1]-extent[1]/2)/scale,((k+v[2])*data.step[2]-extent[2]/2)/scale);colors.push(...col.map(x=>x*shade[t]));}
+  }
+ }
+ meshCount=positions.length/3;
+ for(const [buf,arr,attr] of [[pb,positions,pa],[cb,colors,ca]]){gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(arr),gl.STATIC_DRAW);gl.enableVertexAttribArray(attr);gl.vertexAttribPointer(attr,3,gl.FLOAT,false,0,0)}
+ $('count').textContent=keys.length.toLocaleString()+' visible cells';$('unit').textContent=f.unit;$('lo').textContent=f.range[0].toFixed(2);$('hi').textContent=f.range[1].toFixed(2);let cx=$('gradient').getContext('2d');f.colors.forEach((c,i)=>{cx.fillStyle='rgb('+c.map(v=>Math.round(v*255)).join(',')+')';cx.fillRect(i,0,1,12)});render();
+}
+function cameraPoint(x,y,z,exag){
+ const q=[(x-data.origin[0]-extent[0]/2)/scale,(y-data.origin[1]-extent[1]/2)/scale,(z-data.origin[2]-extent[2]/2)/scale*exag];
+ const a=Math.cos(yaw),b=Math.sin(yaw),u=Math.cos(pitch),v=Math.sin(pitch),rx=a*q[0]-b*q[1],ry=b*q[0]+a*q[1];
+ return [rx,u*q[2]-v*ry,u*ry+v*q[2]];
+}
+function plottedCollars(){return $('holes').checked?collars.filter(h=>$('others').checked||!['other','removed','holdout'].includes(h.status)):[]}
+function sceneBounds(exag,aspect){
+ let bx=0,by=0,bz=0;
+ const low=data.origin,high=low.map((x,i)=>x+extent[i]);
+ for(const x of [low[0],high[0]])for(const y of [low[1],high[1]])for(const z of [low[2],high[2]]){
+   const p=cameraPoint(x,y,z,exag);bx=Math.max(bx,Math.abs(p[0]));by=Math.max(by,Math.abs(p[1]));bz=Math.max(bz,Math.abs(p[2]));
+ }
+ for(const h of plottedCollars()){const p=cameraPoint(h.x,h.y,h.z,exag);bx=Math.max(bx,Math.abs(p[0]));by=Math.max(by,Math.abs(p[1]));bz=Math.max(bz,Math.abs(p[2]));}
+ return {fit:Math.min(.78*aspect/Math.max(bx,.001),.76/Math.max(by,.001)),depth:Math.min(.2,.9/Math.max(bz,.001))}
+}
+function niceStep(span){
+ const rough=span/5,power=Math.pow(10,Math.floor(Math.log10(Math.max(rough,1e-9))));
+ return [1,2,2.5,5,10].map(v=>v*power).find(v=>v>=rough)||10*power
+}
+function text(txt,x,y,align='center',color='#334c3b',font='12px system-ui'){
+ ctx.font=font;ctx.textAlign=align;ctx.textBaseline='middle';ctx.lineWidth=3;ctx.strokeStyle='#f7faf7';ctx.strokeText(txt,x,y);ctx.fillStyle=color;ctx.fillText(txt,x,y)
+}
+function line(a,b,color,width=1){ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke()}
+function drawAxes(project){
+ const lo=data.origin,hi=lo.map((x,i)=>x+extent[i]),mid=lo.map((x,i)=>x+extent[i]/2),base=lo[2];
+ // Use the nearest horizontal corner at the base; axis ticks show true projected
+ // easting/northing, independent of the chosen vertical exaggeration.
+ let corner=[lo[0],lo[1],base],near=Infinity;
+ for(const x of [lo[0],hi[0]])for(const y of [lo[1],hi[1]]){const depth=project(x,y,base)[2];if(depth<near){near=depth;corner=[x,y,base]}}
+ const center=project(mid[0],mid[1],base);
+ for(const [axis,name,color] of [[0,'X · Easting (m)','#236a80'],[1,'Y · Northing (m)','#4c5f99'],[2,'Z · Elevation (m)','#43634e']]){
+  const a=[...corner],b=[...corner];a[axis]=lo[axis];b[axis]=hi[axis];const p=project(...a),q=project(...b),dx=q[0]-p[0],dy=q[1]-p[1],length=Math.hypot(dx,dy);
+  if(length<55)continue;
+  const ca=[(p[0]+q[0])/2,(p[1]+q[1])/2],normal=[-dy/length,dx/length],out=[ca[0]-center[0],ca[1]-center[1]];
+  if(normal[0]*out[0]+normal[1]*out[1]<0){normal[0]*=-1;normal[1]*=-1}
+  line(p,q,color,1.5);
+  const step=niceStep(extent[axis]*(length<200?1.8:1)),digits=step<1?Math.ceil(-Math.log10(step))+1:0;
+  for(let tick=Math.ceil(lo[axis]/step)*step;tick<=hi[axis]+1e-8;tick+=step){
+    const pt=[...corner];pt[axis]=tick;const v=project(...pt),w=[v[0]+normal[0]*7,v[1]+normal[1]*7];
+    line(v,w,color,1);text(tick.toFixed(digits),v[0]+normal[0]*20,v[1]+normal[1]*20,'center',color,'12px system-ui');
+  }
+  text(name,ca[0]+normal[0]*42,ca[1]+normal[1]*42,'center',color,'bold 12px system-ui');
+ }
+}
+function drawOverlay(w,h,dpr,fit,exag){
+ if(overlay.width!==Math.round(w*dpr)||overlay.height!==Math.round(h*dpr)){overlay.width=Math.round(w*dpr);overlay.height=Math.round(h*dpr)}
+ ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+ const aspect=w/h;
+ function project(x,y,z){const p=cameraPoint(x,y,z,exag);return [w*(.5+p[0]*fit/aspect/2),h*(.5-p[1]*fit/2),p[2]]}
+ if($('axes').checked)drawAxes(project);
+ visibleHoles=plottedCollars().map(h=>({h,p:project(h.x,h.y,h.z)})).sort((a,b)=>b.p[2]-a.p[2]);
+ // The markers are intentionally an overlay, including collars behind a grade face.
+ for(const {h,p} of visibleHoles){
+   ctx.beginPath();ctx.arc(p[0],p[1],h.status==='other'?4.3:5.8,0,Math.PI*2);ctx.fillStyle=holeColors[h.status]||holeColors.unknown;ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=1.5;ctx.stroke();
+   if($('labels').checked)text(h.id,p[0]+8,p[1]-9,'left','#21382b','bold 11px system-ui');
+ }
+}
+function render(){
+ const dpr=Math.min(devicePixelRatio,2),cw=scene.clientWidth,ch=scene.clientHeight,w=Math.round(cw*dpr),h=Math.round(ch*dpr);if(!w||!h)return;
+ if(scene.width!==w||scene.height!==h){scene.width=w;scene.height=h}
+ const exag=+$('exag').value,aspect=w/h,{fit,depth}=sceneBounds(exag,aspect),effective=fit*zoom;
+ gl.viewport(0,0,w,h);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+ for(const [key,val] of Object.entries({yaw,pitch,zoom:effective,aspect,exag,depthScale:depth}))gl.uniform1f(gl.getUniformLocation(program,key),val);
+ gl.drawArrays(gl.TRIANGLES,0,meshCount);drawOverlay(cw,ch,dpr,effective,exag);
+}
+function hover(e){
+ const r=scene.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+ let best=null,dist=11;
+ for(const v of visibleHoles){const d=Math.hypot(x-v.p[0],y-v.p[1]);if(d<dist){best=v.h;dist=d}}
+ const tip=$('tooltip');
+ if(!best){tip.hidden=true;return}
+ tip.textContent=best.id+' · '+holeLabels[best.status]+'\nX: '+best.x.toFixed(2)+' m\nY: '+best.y.toFixed(2)+' m\nZ collar: '+best.z.toFixed(2)+' m'+(best.depth==null?'':'\nDrilled length: '+best.depth.toFixed(2)+' m');
+ tip.hidden=false;tip.style.left=Math.max(4,Math.min(x+14,r.width-tip.offsetWidth-5))+'px';tip.style.top=Math.max(4,Math.min(y+14,r.height-tip.offsetHeight-5))+'px';
+}
+let drag=false,prevX=0,prevY=0;scene.onpointerdown=e=>{drag=true;$('tooltip').hidden=true;prevX=e.clientX;prevY=e.clientY;scene.setPointerCapture(e.pointerId)};
+scene.onpointerup=()=>drag=false;scene.onpointercancel=()=>drag=false;scene.onpointerleave=()=>{$('tooltip').hidden=true};
+scene.onpointermove=e=>{if(drag){yaw+=(e.clientX-prevX)*.009;pitch=Math.max(-Math.PI/2,Math.min(1.45,pitch+(e.clientY-prevY)*.008));prevX=e.clientX;prevY=e.clientY;render()}else hover(e)};
+scene.addEventListener('wheel',e=>{e.preventDefault();$('tooltip').hidden=true;zoom=Math.max(.25,Math.min(5,zoom*Math.exp(-e.deltaY*.001)));render()},{passive:false});
+$('field').onchange=()=>selection(true);$('threshold').oninput=build;$('clip').oninput=build;$('exag').oninput=()=>{$('ev').value='×'+$('exag').value;render()};
+for(const id of ['axes','holes','labels','others'])$(id).onchange=()=>{$('tooltip').hidden=true;render()};
+$('all').onclick=()=>{$('clip').value=0;$('threshold').value=$('threshold').min;build()};
+$('top').onclick=()=>{yaw=0;pitch=-Math.PI/2;zoom=1;render()};
+$('reset').onclick=()=>{yaw=-.65;pitch=-.48;zoom=1;render()};
+new ResizeObserver(render).observe(scene);selection(true)
+</script></html>

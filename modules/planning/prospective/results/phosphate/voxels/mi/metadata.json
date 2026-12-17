@@ -1,0 +1,104 @@
+{
+  "dataset": "phosphate",
+  "mode": "historical_replay",
+  "method": "mi",
+  "model": "Original team Hybrid GP",
+  "initial": [
+    "DH12",
+    "DH13",
+    "DH19",
+    "DH26",
+    "DH33",
+    "DH36",
+    "DH39",
+    "DH44",
+    "DH45",
+    "DH46",
+    "DH47",
+    "DH48",
+    "DH52",
+    "DH53",
+    "DH6"
+  ],
+  "added": [
+    "DH17",
+    "DH1",
+    "DH5",
+    "DH9",
+    "DH11"
+  ],
+  "known": [
+    "DH12",
+    "DH13",
+    "DH19",
+    "DH26",
+    "DH33",
+    "DH36",
+    "DH39",
+    "DH44",
+    "DH45",
+    "DH46",
+    "DH47",
+    "DH48",
+    "DH52",
+    "DH53",
+    "DH6",
+    "DH17",
+    "DH1",
+    "DH5",
+    "DH9",
+    "DH11"
+  ],
+  "test": [
+    "DH10",
+    "DH16",
+    "DH2",
+    "DH29",
+    "DH38",
+    "DH4",
+    "DH40"
+  ],
+  "update": "fixed",
+  "warning": "Historical prealigned BPL coordinates; exploratory model, not independent geological validation.",
+  "voxel_count": 28288,
+  "supported_cells": 15608,
+  "cell_dimensions_m": [
+    80.0,
+    80.0,
+    2.0
+  ],
+  "display_geometry": "Physical X/Y/Z display; linear interpolation of supplied historical Z_FLAT_M from paired physical sample coordinates, only within their 3D convex hull. This is a provisional visualization transform, not geological boundary validation.",
+  "fields": [
+    {
+      "label": "Initial campaign",
+      "key": "INITIAL_GRADE",
+      "kind": "grade",
+      "unit": "BPL (%)"
+    },
+    {
+      "label": "Initial campaign \u2014 latent uncertainty",
+      "key": "INITIAL_SD",
+      "kind": "uncertainty",
+      "unit": "SD (BPL (%))"
+    },
+    {
+      "label": "After selected boreholes",
+      "key": "AFTER_GRADE",
+      "kind": "grade",
+      "unit": "BPL (%)"
+    },
+    {
+      "label": "After selected boreholes \u2014 latent uncertainty",
+      "key": "AFTER_SD",
+      "kind": "uncertainty",
+      "unit": "SD (BPL (%))"
+    },
+    {
+      "label": "After selected boreholes minus Initial campaign",
+      "key": "AFTER_DIFFERENCE",
+      "kind": "difference",
+      "unit": "BPL (%)"
+    }
+  ],
+  "extrapolation": "Grade fields share the reference display envelope; *_TRAINING_HULL flags mark XY support of each actual training set. Predictions outside that hull are extrapolations."
+}

@@ -1,0 +1,105 @@
+{
+  "dataset": "silver",
+  "mode": "retrospective",
+  "known": [
+    "AG01",
+    "AG02",
+    "AG03",
+    "AG04",
+    "AG05",
+    "AG06",
+    "AG07",
+    "AG08",
+    "AG09",
+    "AG10",
+    "AG11",
+    "AG12",
+    "AG13",
+    "AG14",
+    "AG15",
+    "AG16",
+    "AG17",
+    "AG18",
+    "AG19",
+    "AG20"
+  ],
+  "retained": [
+    "AG01",
+    "AG03",
+    "AG04",
+    "AG06",
+    "AG07",
+    "AG10",
+    "AG11",
+    "AG13",
+    "AG14",
+    "AG15",
+    "AG16",
+    "AG17",
+    "AG18",
+    "AG19",
+    "AG20"
+  ],
+  "certified": true,
+  "model": "Original team Hybrid GP",
+  "warning": "Certificate applies to original optimization grid, not the finer display voxels.",
+  "voxel_count": 4080,
+  "supported_cells": 3648,
+  "cell_dimensions_m": [
+    50.0,
+    50.0,
+    5.0
+  ],
+  "display_geometry": "Physical X/Y/Z; collar convex hull and campaign elevation envelope.",
+  "fields": [
+    {
+      "label": "Full campaign",
+      "key": "REFERENCE_GRADE",
+      "kind": "grade",
+      "unit": "Ag (g/t)"
+    },
+    {
+      "label": "Full campaign \u2014 latent uncertainty",
+      "key": "REFERENCE_SD",
+      "kind": "uncertainty",
+      "unit": "SD (Ag (g/t))"
+    },
+    {
+      "label": "Reduced (fixed kernel)",
+      "key": "FIXED_GRADE",
+      "kind": "grade",
+      "unit": "Ag (g/t)"
+    },
+    {
+      "label": "Reduced (fixed kernel) \u2014 latent uncertainty",
+      "key": "FIXED_SD",
+      "kind": "uncertainty",
+      "unit": "SD (Ag (g/t))"
+    },
+    {
+      "label": "Reduced (independent refit)",
+      "key": "REFITTED_GRADE",
+      "kind": "grade",
+      "unit": "Ag (g/t)"
+    },
+    {
+      "label": "Reduced (independent refit) \u2014 latent uncertainty",
+      "key": "REFITTED_SD",
+      "kind": "uncertainty",
+      "unit": "SD (Ag (g/t))"
+    },
+    {
+      "label": "Reduced (fixed kernel) minus Full campaign",
+      "key": "FIXED_DIFFERENCE",
+      "kind": "difference",
+      "unit": "Ag (g/t)"
+    },
+    {
+      "label": "Reduced (independent refit) minus Full campaign",
+      "key": "REFITTED_DIFFERENCE",
+      "kind": "difference",
+      "unit": "Ag (g/t)"
+    }
+  ],
+  "extrapolation": "Grade fields share the reference display envelope; *_TRAINING_HULL flags mark XY support of each actual training set. Predictions outside that hull are extrapolations."
+}

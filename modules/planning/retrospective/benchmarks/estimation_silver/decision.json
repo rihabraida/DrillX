@@ -1,0 +1,84 @@
+{
+  "winner": "Original Hybrid",
+  "config": {
+    "family": "Original Hybrid"
+  },
+  "reason": "No eligible GP demonstrated >=5% RMSE improvement and at least half fold wins over Original Hybrid.",
+  "point_winner": "RBF interpolation",
+  "point_rmse": 3.456462460641625,
+  "reference_rmse": 3.835003445031544,
+  "winner_rmse": 3.835003445031544,
+  "selection_rule": "GP family coverage >=90%; challenger >=5% pooled RMSE improvement and >=half fold wins; incumbent retained if not, except undercoverage fallback. Deployment config chosen on full CV. No external test.",
+  "seeds": [
+    2026,
+    2027
+  ],
+  "folds": {
+    "2026": {
+      "1": [
+        "AG01",
+        "AG04",
+        "AG12",
+        "AG20"
+      ],
+      "2": [
+        "AG02",
+        "AG03",
+        "AG07",
+        "AG16"
+      ],
+      "3": [
+        "AG05",
+        "AG06",
+        "AG11",
+        "AG19"
+      ],
+      "4": [
+        "AG08",
+        "AG10",
+        "AG15",
+        "AG18"
+      ],
+      "5": [
+        "AG09",
+        "AG13",
+        "AG14",
+        "AG17"
+      ]
+    },
+    "2027": {
+      "1": [
+        "AG01",
+        "AG10",
+        "AG12",
+        "AG15"
+      ],
+      "2": [
+        "AG02",
+        "AG07",
+        "AG13",
+        "AG20"
+      ],
+      "3": [
+        "AG03",
+        "AG05",
+        "AG06",
+        "AG11"
+      ],
+      "4": [
+        "AG04",
+        "AG08",
+        "AG17",
+        "AG18"
+      ],
+      "5": [
+        "AG09",
+        "AG14",
+        "AG16",
+        "AG19"
+      ]
+    }
+  },
+  "seconds": 121.65448266599992,
+  "caveat": "Repeated partitions on same 20 boreholes are correlated. Chosen model and tuning are exploratory; nested selector estimates selection process, not independent final model performance."
+}

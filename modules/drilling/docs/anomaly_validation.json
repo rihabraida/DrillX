@@ -1,0 +1,106 @@
+[
+  {
+    "borehole": "SD-P8-001",
+    "n": 155,
+    "rates": {
+      "reference": {
+        "global": 0.01935483870967742,
+        "context": 0.2838709677419355
+      },
+      "vibration": {
+        "global": 0.06451612903225806,
+        "context": 0.8
+      },
+      "injection_pressure": {
+        "global": 0.06451612903225806,
+        "context": 0.8516129032258064
+      },
+      "fluid_return": {
+        "global": 0.06451612903225806,
+        "context": 0.535483870967742
+      },
+      "torque": {
+        "global": 0.07096774193548387,
+        "context": 1.0
+      }
+    }
+  },
+  {
+    "borehole": "SD-P8-002",
+    "n": 162,
+    "rates": {
+      "reference": {
+        "global": 0.06790123456790123,
+        "context": 0.20987654320987653
+      },
+      "vibration": {
+        "global": 0.08024691358024691,
+        "context": 0.6111111111111112
+      },
+      "injection_pressure": {
+        "global": 0.08641975308641975,
+        "context": 0.7283950617283951
+      },
+      "fluid_return": {
+        "global": 0.08024691358024691,
+        "context": 0.4876543209876543
+      },
+      "torque": {
+        "global": 0.08641975308641975,
+        "context": 0.9876543209876543
+      }
+    }
+  },
+  {
+    "borehole": "SD-P8-003",
+    "n": 157,
+    "rates": {
+      "reference": {
+        "global": 0.044585987261146494,
+        "context": 0.267515923566879
+      },
+      "vibration": {
+        "global": 0.09554140127388536,
+        "context": 0.8152866242038217
+      },
+      "injection_pressure": {
+        "global": 0.12738853503184713,
+        "context": 0.89171974522293
+      },
+      "fluid_return": {
+        "global": 0.07006369426751592,
+        "context": 0.6560509554140127
+      },
+      "torque": {
+        "global": 0.07006369426751592,
+        "context": 1.0
+      }
+    }
+  },
+  {
+    "borehole": "SD-P8-004",
+    "n": 161,
+    "rates": {
+      "reference": {
+        "global": 0.024844720496894408,
+        "context": 0.17391304347826086
+      },
+      "vibration": {
+        "global": 0.06832298136645963,
+        "context": 0.6708074534161491
+      },
+      "injection_pressure": {
+        "global": 0.07453416149068323,
+        "context": 0.84472049689441
+      },
+      "fluid_return": {
+        "global": 0.06832298136645963,
+        "context": 0.453416149068323
+      },
+      "torque": {
+        "global": 0.049689440993788817,
+        "context": 0.9937888198757764
+      }
+    }
+  }
+]

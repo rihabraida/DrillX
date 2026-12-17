@@ -1,0 +1,363 @@
+{
+  "initial_n": 35,
+  "minimum_n": 35,
+  "retained": [
+    "DH10",
+    "DH11",
+    "DH12",
+    "DH13",
+    "DH14",
+    "DH16",
+    "DH17",
+    "DH18",
+    "DH20",
+    "DH22",
+    "DH23",
+    "DH25",
+    "DH26",
+    "DH27",
+    "DH28",
+    "DH29",
+    "DH3",
+    "DH30",
+    "DH32",
+    "DH33",
+    "DH34",
+    "DH35",
+    "DH36",
+    "DH37",
+    "DH39",
+    "DH41",
+    "DH42",
+    "DH43",
+    "DH45",
+    "DH46",
+    "DH47",
+    "DH49",
+    "DH50",
+    "DH52",
+    "DH9"
+  ],
+  "removed": [
+    "DH1",
+    "DH15",
+    "DH19",
+    "DH2",
+    "DH21",
+    "DH24",
+    "DH31",
+    "DH38",
+    "DH4",
+    "DH40",
+    "DH44",
+    "DH48",
+    "DH5",
+    "DH51",
+    "DH53",
+    "DH6",
+    "DH7",
+    "DH8"
+  ],
+  "metrics": {
+    "L": 0.02436249433144133,
+    "mean_grade_change": 0.013588108089592306,
+    "E_S": 0.04685528882388253,
+    "rmse_gt": 1.5851566185753767,
+    "variance_ratio": 1.1744428040719694,
+    "local_p95": 1.4937169087576316,
+    "local_max": 2.0003594020237907
+  },
+  "limits": {
+    "L": 0.1,
+    "mean_grade_change": 0.1,
+    "E_S": 0.1,
+    "variance_ratio": 1.25,
+    "local_p95": 1.5,
+    "local_max": 3.0
+  },
+  "beam_width": 1,
+  "beam_evaluations": 1431,
+  "total_unique_evaluations": 4421,
+  "exact_cache_hits": 1,
+  "beam_seconds": 0.7134315339999375,
+  "exact_seconds": 25.006022282999993,
+  "direct_verification_seconds": 0.027307651999990412,
+  "coverage": {
+    "1": {
+      "visited": 0,
+      "variance_excluded": 50,
+      "cardinality_excluded": 0
+    },
+    "2": {
+      "visited": 0,
+      "variance_excluded": 1224,
+      "cardinality_excluded": 0
+    },
+    "3": {
+      "visited": 0,
+      "variance_excluded": 19551,
+      "cardinality_excluded": 0
+    },
+    "4": {
+      "visited": 0,
+      "variance_excluded": 229126,
+      "cardinality_excluded": 0
+    },
+    "5": {
+      "visited": 0,
+      "variance_excluded": 2100428,
+      "cardinality_excluded": 0
+    },
+    "6": {
+      "visited": 0,
+      "variance_excluded": 15680897,
+      "cardinality_excluded": 0
+    },
+    "7": {
+      "visited": 0,
+      "variance_excluded": 98008008,
+      "cardinality_excluded": 0
+    },
+    "8": {
+      "visited": 0,
+      "variance_excluded": 523224042,
+      "cardinality_excluded": 0
+    },
+    "9": {
+      "visited": 0,
+      "variance_excluded": 2422314360,
+      "cardinality_excluded": 0
+    },
+    "10": {
+      "visited": 0,
+      "variance_excluded": 9840441156,
+      "cardinality_excluded": 0
+    },
+    "11": {
+      "visited": 0,
+      "variance_excluded": 35409593716,
+      "cardinality_excluded": 0
+    },
+    "12": {
+      "visited": 0,
+      "variance_excluded": 113724911878,
+      "cardinality_excluded": 0
+    },
+    "13": {
+      "visited": 0,
+      "variance_excluded": 328043376368,
+      "cardinality_excluded": 0
+    },
+    "14": {
+      "visited": 0,
+      "variance_excluded": 854269094585,
+      "cardinality_excluded": 0
+    },
+    "15": {
+      "visited": 0,
+      "variance_excluded": 2017057610001,
+      "cardinality_excluded": 0
+    },
+    "16": {
+      "visited": 0,
+      "variance_excluded": 4333787324735,
+      "cardinality_excluded": 0
+    },
+    "17": {
+      "visited": 0,
+      "variance_excluded": 8498682589361,
+      "cardinality_excluded": 0
+    },
+    "18": {
+      "visited": 0,
+      "variance_excluded": 15249697247734,
+      "cardinality_excluded": 0
+    },
+    "19": {
+      "visited": 0,
+      "variance_excluded": 25089874615126,
+      "cardinality_excluded": 0
+    },
+    "20": {
+      "visited": 0,
+      "variance_excluded": 37913968670377,
+      "cardinality_excluded": 0
+    },
+    "21": {
+      "visited": 0,
+      "variance_excluded": 52692701022151,
+      "cardinality_excluded": 0
+    },
+    "22": {
+      "visited": 0,
+      "variance_excluded": 67422288374088,
+      "cardinality_excluded": 0
+    },
+    "23": {
+      "visited": 0,
+      "variance_excluded": 79484775692469,
+      "cardinality_excluded": 0
+    },
+    "24": {
+      "visited": 0,
+      "variance_excluded": 86377138257371,
+      "cardinality_excluded": 0
+    },
+    "25": {
+      "visited": 0,
+      "variance_excluded": 86544799768781,
+      "cardinality_excluded": 0
+    },
+    "26": {
+      "visited": 0,
+      "variance_excluded": 79945077168996,
+      "cardinality_excluded": 0
+    },
+    "27": {
+      "visited": 0,
+      "variance_excluded": 68064553765890,
+      "cardinality_excluded": 0
+    },
+    "28": {
+      "visited": 0,
+      "variance_excluded": 53380868689322,
+      "cardinality_excluded": 0
+    },
+    "29": {
+      "visited": 0,
+      "variance_excluded": 38532340151541,
+      "cardinality_excluded": 0
+    },
+    "30": {
+      "visited": 0,
+      "variance_excluded": 25571520311183,
+      "cardinality_excluded": 0
+    },
+    "31": {
+      "visited": 0,
+      "variance_excluded": 15579834676211,
+      "cardinality_excluded": 0
+    },
+    "32": {
+      "visited": 0,
+      "variance_excluded": 8699273272103,
+      "cardinality_excluded": 0
+    },
+    "33": {
+      "visited": 0,
+      "variance_excluded": 4442159164241,
+      "cardinality_excluded": 0
+    },
+    "34": {
+      "visited": 0,
+      "variance_excluded": 2069141794192,
+      "cardinality_excluded": 0
+    },
+    "35": {
+      "visited": 15,
+      "variance_excluded": 876503706311,
+      "cardinality_excluded": 382
+    },
+    "36": {
+      "visited": 32,
+      "variance_excluded": 336448028550,
+      "cardinality_excluded": 1724
+    },
+    "37": {
+      "visited": 151,
+      "variance_excluded": 116524608691,
+      "cardinality_excluded": 3905
+    },
+    "38": {
+      "visited": 258,
+      "variance_excluded": 36226140124,
+      "cardinality_excluded": 6258
+    },
+    "39": {
+      "visited": 274,
+      "variance_excluded": 10047172151,
+      "cardinality_excluded": 8518
+    },
+    "40": {
+      "visited": 211,
+      "variance_excluded": 2467239378,
+      "cardinality_excluded": 9650
+    },
+    "41": {
+      "visited": 91,
+      "variance_excluded": 531477443,
+      "cardinality_excluded": 8540
+    },
+    "42": {
+      "visited": 30,
+      "variance_excluded": 99262386,
+      "cardinality_excluded": 5588
+    },
+    "43": {
+      "visited": 8,
+      "variance_excluded": 15833349,
+      "cardinality_excluded": 2607
+    },
+    "44": {
+      "visited": 76,
+      "variance_excluded": 2114316,
+      "cardinality_excluded": 830
+    },
+    "45": {
+      "visited": 58,
+      "variance_excluded": 229941,
+      "cardinality_excluded": 154
+    },
+    "46": {
+      "visited": 37,
+      "variance_excluded": 19549,
+      "cardinality_excluded": 12
+    },
+    "47": {
+      "visited": 3,
+      "variance_excluded": 1223,
+      "cardinality_excluded": 0
+    },
+    "48": {
+      "visited": 2,
+      "variance_excluded": 49,
+      "cardinality_excluded": 0
+    },
+    "49": {
+      "visited": 2,
+      "variance_excluded": 0,
+      "cardinality_excluded": 0
+    },
+    "50": {
+      "visited": 1,
+      "variance_excluded": 0,
+      "cardinality_excluded": 0
+    },
+    "51": {
+      "visited": 1,
+      "variance_excluded": 0,
+      "cardinality_excluded": 0
+    },
+    "52": {
+      "visited": 1,
+      "variance_excluded": 0,
+      "cardinality_excluded": 0
+    },
+    "53": {
+      "visited": 1,
+      "variance_excluded": 0,
+      "cardinality_excluded": 0
+    }
+  },
+  "certified": false,
+  "timed_out": true,
+  "search_limit_seconds": 25,
+  "objective": "minimum cardinality only",
+  "dataset": "phosphate",
+  "initial_count": 53,
+  "algorithm": "Greedy + Branch-and-Bound (team, width=1)",
+  "metres_saved": 844.4,
+  "grid_points": 384,
+  "scope": "Fixed fitted latent-log reference on the team grid; no claim of true deposit accuracy.",
+  "kernel": "0.706**2 * RBF(length_scale=[506, 297, 9.16]) + 0.664**2 * Matern(length_scale=[3e+03, 3e+03, 1], nu=1.5) + WhiteKernel(noise_level=0.111)"
+}

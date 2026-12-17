@@ -1,0 +1,83 @@
+{
+  "dataset": "silver",
+  "mode": "historical_replay",
+  "method": "mi",
+  "model": "Original team Hybrid GP",
+  "initial": [
+    "AG03",
+    "AG09",
+    "AG13",
+    "AG14",
+    "AG19"
+  ],
+  "added": [
+    "AG08",
+    "AG15",
+    "AG02",
+    "AG16",
+    "AG17",
+    "AG11"
+  ],
+  "known": [
+    "AG03",
+    "AG09",
+    "AG13",
+    "AG14",
+    "AG19",
+    "AG08",
+    "AG15",
+    "AG02",
+    "AG16",
+    "AG17",
+    "AG11"
+  ],
+  "test": [
+    "AG01",
+    "AG04",
+    "AG12",
+    "AG20"
+  ],
+  "update": "fixed",
+  "warning": "Historical replay; test grades excluded. Grade thresholds only change display.",
+  "voxel_count": 3672,
+  "supported_cells": 3384,
+  "cell_dimensions_m": [
+    50.0,
+    50.0,
+    5.0
+  ],
+  "display_geometry": "Physical X/Y/Z; collar convex hull and campaign elevation envelope.",
+  "fields": [
+    {
+      "label": "Initial campaign",
+      "key": "INITIAL_GRADE",
+      "kind": "grade",
+      "unit": "Ag (g/t)"
+    },
+    {
+      "label": "Initial campaign \u2014 latent uncertainty",
+      "key": "INITIAL_SD",
+      "kind": "uncertainty",
+      "unit": "SD (Ag (g/t))"
+    },
+    {
+      "label": "After selected boreholes",
+      "key": "AFTER_GRADE",
+      "kind": "grade",
+      "unit": "Ag (g/t)"
+    },
+    {
+      "label": "After selected boreholes \u2014 latent uncertainty",
+      "key": "AFTER_SD",
+      "kind": "uncertainty",
+      "unit": "SD (Ag (g/t))"
+    },
+    {
+      "label": "After selected boreholes minus Initial campaign",
+      "key": "AFTER_DIFFERENCE",
+      "kind": "difference",
+      "unit": "Ag (g/t)"
+    }
+  ],
+  "extrapolation": "Grade fields share the reference display envelope; *_TRAINING_HULL flags mark XY support of each actual training set. Predictions outside that hull are extrapolations."
+}

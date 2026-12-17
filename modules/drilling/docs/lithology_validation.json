@@ -1,0 +1,241 @@
+{
+  "n": 635,
+  "classes": [
+    "Argile",
+    "Calcaire",
+    "Calcaire marneux",
+    "Marne",
+    "Marne phosphatée",
+    "Phosphate induré (calcaire phosphaté)",
+    "Phosphate meuble",
+    "Recouvrement (limons, croûte)",
+    "Silex"
+  ],
+  "features": [
+    "penetration_rate",
+    "rotation",
+    "thrust",
+    "torque",
+    "injection_pressure",
+    "vibration",
+    "fuel_consumption",
+    "mse_mpa",
+    "ucs_mpa",
+    "rotation_pressure",
+    "injection_flow",
+    "fluid_return",
+    "penetration_mm_per_rev",
+    "rotary_power_kw",
+    "fuel_l_per_m",
+    "fluid_loss_pct",
+    "injection_resistance_bar_min_per_l",
+    "torque_to_thrust_m"
+  ],
+  "folds": [
+    {
+      "borehole": "SD-P8-001",
+      "n": 155,
+      "rf_accuracy": 0.9161290322580645,
+      "rf_macro_f1": 0.7992014973147048
+    },
+    {
+      "borehole": "SD-P8-002",
+      "n": 162,
+      "rf_accuracy": 0.8765432098765432,
+      "rf_macro_f1": 0.7666169187656706
+    },
+    {
+      "borehole": "SD-P8-003",
+      "n": 157,
+      "rf_accuracy": 0.9044585987261147,
+      "rf_macro_f1": 0.7908609908609908
+    },
+    {
+      "borehole": "SD-P8-004",
+      "n": 161,
+      "rf_accuracy": 0.9130434782608695,
+      "rf_macro_f1": 0.7976430976430976
+    }
+  ],
+  "rf_accuracy": 0.9023622047244094,
+  "rf_macro_f1": 0.7906503171987983,
+  "signature_accuracy": 0.8598425196850393,
+  "signature_macro_f1": 0.802039875372695,
+  "rf_confusion_matrix": [
+    [
+      27,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      53,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      53,
+      0,
+      0,
+      10,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      199,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      28,
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      2,
+      17,
+      0,
+      0,
+      15,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      171,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      16,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      39
+    ]
+  ],
+  "rf_per_class": {
+    "Argile": {
+      "precision": 1.0,
+      "recall": 0.9642857142857143,
+      "f1-score": 0.9818181818181818,
+      "support": 28.0
+    },
+    "Calcaire": {
+      "precision": 0.9636363636363636,
+      "recall": 0.9814814814814815,
+      "f1-score": 0.9724770642201835,
+      "support": 54.0
+    },
+    "Calcaire marneux": {
+      "precision": 0.7571428571428571,
+      "recall": 0.8412698412698413,
+      "f1-score": 0.7969924812030075,
+      "support": 63.0
+    },
+    "Marne": {
+      "precision": 0.8728070175438597,
+      "recall": 1.0,
+      "f1-score": 0.9320843091334895,
+      "support": 199.0
+    },
+    "Marne phosphatée": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 29.0
+    },
+    "Phosphate induré (calcaire phosphaté)": {
+      "precision": 0.5769230769230769,
+      "recall": 0.4411764705882353,
+      "f1-score": 0.5,
+      "support": 34.0
+    },
+    "Phosphate meuble": {
+      "precision": 0.9827586206896551,
+      "recall": 1.0,
+      "f1-score": 0.991304347826087,
+      "support": 171.0
+    },
+    "Recouvrement (limons, croûte)": {
+      "precision": 1.0,
+      "recall": 0.8888888888888888,
+      "f1-score": 0.9411764705882353,
+      "support": 18.0
+    },
+    "Silex": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 39.0
+    },
+    "accuracy": 0.9023622047244094,
+    "macro avg": {
+      "precision": 0.7948075484373125,
+      "recall": 0.7907891551682401,
+      "f1-score": 0.7906503171987983,
+      "support": 635.0
+    },
+    "weighted avg": {
+      "precision": 0.859987510048673,
+      "recall": 0.9023622047244094,
+      "f1-score": 0.8789829832141762,
+      "support": 635.0
+    }
+  },
+  "hybrid_states": {
+    "available": 362,
+    "ambiguous": 273
+  },
+  "hybrid_coverage": 0.5700787401574803,
+  "hybrid_identified_accuracy": 0.9585635359116023,
+  "hybrid_candidate_coverage": 0.9732283464566929
+}

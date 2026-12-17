@@ -1,0 +1,349 @@
+{
+  "signatures": {
+    "Recouvrement (limons, croûte)": {
+      "penetration_rate": [
+        8.3,
+        19.9
+      ],
+      "rotation": [
+        335.0,
+        378.0
+      ],
+      "thrust": [
+        3.0,
+        4.0
+      ],
+      "torque": [
+        86.0,
+        109.0
+      ],
+      "injection_pressure": [
+        9.0,
+        10.0
+      ],
+      "vibration": [
+        0.3,
+        0.4
+      ],
+      "fuel_consumption": [
+        13.0,
+        14.0
+      ],
+      "mse_mpa": [
+        165.0,
+        362.0
+      ],
+      "ucs_mpa": [
+        3.0,
+        7.0
+      ]
+    },
+    "Calcaire": {
+      "penetration_rate": [
+        5.1,
+        9.9
+      ],
+      "rotation": [
+        686.0,
+        808.0
+      ],
+      "thrust": [
+        20.0,
+        24.0
+      ],
+      "torque": [
+        288.0,
+        361.0
+      ],
+      "injection_pressure": [
+        13.0,
+        18.0
+      ],
+      "vibration": [
+        1.1,
+        1.6
+      ],
+      "fuel_consumption": [
+        21.0,
+        24.0
+      ],
+      "mse_mpa": [
+        2297.0,
+        4657.0
+      ],
+      "ucs_mpa": [
+        46.0,
+        93.0
+      ]
+    },
+    "Silex": {
+      "penetration_rate": [
+        2.0,
+        3.5
+      ],
+      "rotation": [
+        855.0,
+        960.0
+      ],
+      "thrust": [
+        27.0,
+        33.0
+      ],
+      "torque": [
+        296.0,
+        397.0
+      ],
+      "injection_pressure": [
+        13.0,
+        18.0
+      ],
+      "vibration": [
+        2.7,
+        3.7
+      ],
+      "fuel_consumption": [
+        23.0,
+        28.0
+      ],
+      "mse_mpa": [
+        7968.0,
+        14360.0
+      ],
+      "ucs_mpa": [
+        159.0,
+        287.0
+      ]
+    },
+    "Marne": {
+      "penetration_rate": [
+        14.3,
+        24.4
+      ],
+      "rotation": [
+        460.0,
+        540.0
+      ],
+      "thrust": [
+        8.0,
+        10.0
+      ],
+      "torque": [
+        157.0,
+        197.0
+      ],
+      "injection_pressure": [
+        17.0,
+        24.0
+      ],
+      "vibration": [
+        0.4,
+        0.6
+      ],
+      "fuel_consumption": [
+        15.0,
+        17.0
+      ],
+      "mse_mpa": [
+        319.0,
+        577.0
+      ],
+      "ucs_mpa": [
+        6.0,
+        12.0
+      ]
+    },
+    "Argile": {
+      "penetration_rate": [
+        11.9,
+        24.0
+      ],
+      "rotation": [
+        385.0,
+        433.0
+      ],
+      "thrust": [
+        5.0,
+        7.0
+      ],
+      "torque": [
+        152.0,
+        186.0
+      ],
+      "injection_pressure": [
+        26.0,
+        35.0
+      ],
+      "vibration": [
+        0.3,
+        0.5
+      ],
+      "fuel_consumption": [
+        15.0,
+        16.0
+      ],
+      "mse_mpa": [
+        255.0,
+        501.0
+      ],
+      "ucs_mpa": [
+        5.0,
+        10.0
+      ]
+    },
+    "Phosphate meuble": {
+      "penetration_rate": [
+        14.4,
+        24.9
+      ],
+      "rotation": [
+        370.0,
+        435.0
+      ],
+      "thrust": [
+        4.0,
+        6.0
+      ],
+      "torque": [
+        99.0,
+        129.0
+      ],
+      "injection_pressure": [
+        11.0,
+        16.0
+      ],
+      "vibration": [
+        0.3,
+        0.5
+      ],
+      "fuel_consumption": [
+        13.0,
+        15.0
+      ],
+      "mse_mpa": [
+        160.0,
+        295.0
+      ],
+      "ucs_mpa": [
+        3.0,
+        6.0
+      ]
+    },
+    "Calcaire marneux": {
+      "penetration_rate": [
+        6.9,
+        15.5
+      ],
+      "rotation": [
+        612.0,
+        685.0
+      ],
+      "thrust": [
+        14.0,
+        17.0
+      ],
+      "torque": [
+        229.0,
+        291.0
+      ],
+      "injection_pressure": [
+        15.0,
+        23.0
+      ],
+      "vibration": [
+        0.8,
+        1.0
+      ],
+      "fuel_consumption": [
+        18.0,
+        21.0
+      ],
+      "mse_mpa": [
+        1007.0,
+        2080.0
+      ],
+      "ucs_mpa": [
+        20.0,
+        42.0
+      ]
+    },
+    "Marne phosphatée": {
+      "penetration_rate": [
+        13.4,
+        23.5
+      ],
+      "rotation": [
+        474.0,
+        536.0
+      ],
+      "thrust": [
+        8.0,
+        10.0
+      ],
+      "torque": [
+        146.0,
+        205.0
+      ],
+      "injection_pressure": [
+        17.0,
+        22.0
+      ],
+      "vibration": [
+        0.4,
+        0.6
+      ],
+      "fuel_consumption": [
+        15.0,
+        17.0
+      ],
+      "mse_mpa": [
+        345.0,
+        617.0
+      ],
+      "ucs_mpa": [
+        7.0,
+        12.0
+      ]
+    },
+    "Phosphate induré (calcaire phosphaté)": {
+      "penetration_rate": [
+        6.1,
+        13.6
+      ],
+      "rotation": [
+        615.0,
+        685.0
+      ],
+      "thrust": [
+        15.0,
+        19.0
+      ],
+      "torque": [
+        247.0,
+        297.0
+      ],
+      "injection_pressure": [
+        16.0,
+        20.0
+      ],
+      "vibration": [
+        0.7,
+        1.2
+      ],
+      "fuel_consumption": [
+        19.0,
+        21.0
+      ],
+      "mse_mpa": [
+        1258.0,
+        2828.0
+      ],
+      "ucs_mpa": [
+        25.0,
+        57.0
+      ]
+    }
+  },
+  "min_signature": 0.35,
+  "min_probability": 0.55,
+  "margin": 0.15
+}

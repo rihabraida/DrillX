@@ -1,0 +1,578 @@
+{
+  "n": 635,
+  "classes": [
+    "Argile",
+    "Calcaire",
+    "Calcaire marneux",
+    "Marne",
+    "Marne phosphatée",
+    "Phosphate induré (calcaire phosphaté)",
+    "Phosphate meuble",
+    "Recouvrement (limons, croûte)",
+    "Silex"
+  ],
+  "rf": {
+    "ours": {
+      "accuracy": 0.9023622047244094,
+      "macro_f1": 0.7906503171987983,
+      "per_class": {
+        "Argile": {
+          "precision": 1.0,
+          "recall": 0.9642857142857143,
+          "f1-score": 0.9818181818181818,
+          "support": 28.0
+        },
+        "Calcaire": {
+          "precision": 0.9636363636363636,
+          "recall": 0.9814814814814815,
+          "f1-score": 0.9724770642201835,
+          "support": 54.0
+        },
+        "Calcaire marneux": {
+          "precision": 0.7571428571428571,
+          "recall": 0.8412698412698413,
+          "f1-score": 0.7969924812030075,
+          "support": 63.0
+        },
+        "Marne": {
+          "precision": 0.8728070175438597,
+          "recall": 1.0,
+          "f1-score": 0.9320843091334895,
+          "support": 199.0
+        },
+        "Marne phosphatée": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 29.0
+        },
+        "Phosphate induré (calcaire phosphaté)": {
+          "precision": 0.5769230769230769,
+          "recall": 0.4411764705882353,
+          "f1-score": 0.5,
+          "support": 34.0
+        },
+        "Phosphate meuble": {
+          "precision": 0.9827586206896551,
+          "recall": 1.0,
+          "f1-score": 0.991304347826087,
+          "support": 171.0
+        },
+        "Recouvrement (limons, croûte)": {
+          "precision": 1.0,
+          "recall": 0.8888888888888888,
+          "f1-score": 0.9411764705882353,
+          "support": 18.0
+        },
+        "Silex": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 39.0
+        },
+        "accuracy": 0.9023622047244094,
+        "macro avg": {
+          "precision": 0.7948075484373125,
+          "recall": 0.7907891551682401,
+          "f1-score": 0.7906503171987983,
+          "support": 635.0
+        },
+        "weighted avg": {
+          "precision": 0.859987510048673,
+          "recall": 0.9023622047244094,
+          "f1-score": 0.8789829832141762,
+          "support": 635.0
+        }
+      },
+      "confusion": [
+        [
+          27,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          53,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          53,
+          0,
+          0,
+          10,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          199,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          28,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          17,
+          0,
+          0,
+          15,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          171,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          16,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          39
+        ]
+      ],
+      "folds": [
+        {
+          "hole": "SD-P8-001",
+          "accuracy": 0.9161290322580645,
+          "macro_f1": 0.7992014973147048
+        },
+        {
+          "hole": "SD-P8-002",
+          "accuracy": 0.8765432098765432,
+          "macro_f1": 0.7666169187656706
+        },
+        {
+          "hole": "SD-P8-003",
+          "accuracy": 0.9044585987261147,
+          "macro_f1": 0.7908609908609908
+        },
+        {
+          "hole": "SD-P8-004",
+          "accuracy": 0.9130434782608695,
+          "macro_f1": 0.7976430976430976
+        }
+      ]
+    },
+    "teammate": {
+      "accuracy": 0.9070866141732283,
+      "macro_f1": 0.7946099790579453,
+      "per_class": {
+        "Argile": {
+          "precision": 1.0,
+          "recall": 0.9642857142857143,
+          "f1-score": 0.9818181818181818,
+          "support": 28.0
+        },
+        "Calcaire": {
+          "precision": 0.9473684210526315,
+          "recall": 1.0,
+          "f1-score": 0.972972972972973,
+          "support": 54.0
+        },
+        "Calcaire marneux": {
+          "precision": 0.7567567567567568,
+          "recall": 0.8888888888888888,
+          "f1-score": 0.8175182481751825,
+          "support": 63.0
+        },
+        "Marne": {
+          "precision": 0.8728070175438597,
+          "recall": 1.0,
+          "f1-score": 0.9320843091334895,
+          "support": 199.0
+        },
+        "Marne phosphatée": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 29.0
+        },
+        "Phosphate induré (calcaire phosphaté)": {
+          "precision": 0.65,
+          "recall": 0.38235294117647056,
+          "f1-score": 0.48148148148148145,
+          "support": 34.0
+        },
+        "Phosphate meuble": {
+          "precision": 0.9884393063583815,
+          "recall": 1.0,
+          "f1-score": 0.9941860465116279,
+          "support": 171.0
+        },
+        "Recouvrement (limons, croûte)": {
+          "precision": 1.0,
+          "recall": 0.9444444444444444,
+          "f1-score": 0.9714285714285714,
+          "support": 18.0
+        },
+        "Silex": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 39.0
+        },
+        "accuracy": 0.9070866141732283,
+        "macro avg": {
+          "precision": 0.8017079446346256,
+          "recall": 0.7977746654217243,
+          "f1-score": 0.7946099790579453,
+          "support": 635.0
+        },
+        "weighted avg": {
+          "precision": 0.8640083280173687,
+          "recall": 0.9070866141732283,
+          "f1-score": 0.881703583297045,
+          "support": 635.0
+        }
+      },
+      "confusion": [
+        [
+          27,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          54,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          56,
+          0,
+          0,
+          7,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          199,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          28,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          3,
+          18,
+          0,
+          0,
+          13,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          171,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          17,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          39
+        ]
+      ],
+      "folds": [
+        {
+          "hole": "SD-P8-001",
+          "accuracy": 0.9161290322580645,
+          "macro_f1": 0.7896702877834954
+        },
+        {
+          "hole": "SD-P8-002",
+          "accuracy": 0.8827160493827161,
+          "macro_f1": 0.7620642285154217
+        },
+        {
+          "hole": "SD-P8-003",
+          "accuracy": 0.9171974522292994,
+          "macro_f1": 0.8232242852932508
+        },
+        {
+          "hole": "SD-P8-004",
+          "accuracy": 0.9130434782608695,
+          "macro_f1": 0.7976430976430976
+        }
+      ]
+    }
+  },
+  "anomaly": {
+    "teammate": {
+      "rates": {
+        "reference": 0.029921259842519685,
+        "vibration": 0.06456692913385827,
+        "injection_pressure": 0.07244094488188976,
+        "fluid_return": 0.06141732283464567,
+        "torque": 0.05511811023622047
+      },
+      "folds": [
+        {
+          "hole": "SD-P8-001",
+          "threshold": 0.5961245193798274,
+          "rates": {
+            "reference": 0.012903225806451613,
+            "vibration": 0.05161290322580645,
+            "injection_pressure": 0.06451612903225806,
+            "fluid_return": 0.05806451612903226,
+            "torque": 0.04516129032258064
+          }
+        },
+        {
+          "hole": "SD-P8-002",
+          "threshold": 0.596179787825675,
+          "rates": {
+            "reference": 0.04938271604938271,
+            "vibration": 0.07407407407407407,
+            "injection_pressure": 0.07407407407407407,
+            "fluid_return": 0.08024691358024691,
+            "torque": 0.08024691358024691
+          }
+        },
+        {
+          "hole": "SD-P8-003",
+          "threshold": 0.5911599629890524,
+          "rates": {
+            "reference": 0.044585987261146494,
+            "vibration": 0.08280254777070063,
+            "injection_pressure": 0.08917197452229299,
+            "fluid_return": 0.06369426751592357,
+            "torque": 0.05732484076433121
+          }
+        },
+        {
+          "hole": "SD-P8-004",
+          "threshold": 0.597020047116757,
+          "rates": {
+            "reference": 0.012422360248447204,
+            "vibration": 0.049689440993788817,
+            "injection_pressure": 0.062111801242236024,
+            "fluid_return": 0.043478260869565216,
+            "torque": 0.037267080745341616
+          }
+        }
+      ]
+    },
+    "global": {
+      "rates": {
+        "reference": 0.029921259842519685,
+        "vibration": 0.05826771653543307,
+        "injection_pressure": 0.07559055118110236,
+        "fluid_return": 0.05826771653543307,
+        "torque": 0.05511811023622047
+      },
+      "folds": [
+        {
+          "hole": "SD-P8-001",
+          "threshold": 0.5936970988050181,
+          "rates": {
+            "reference": 0.012903225806451613,
+            "vibration": 0.05161290322580645,
+            "injection_pressure": 0.05806451612903226,
+            "fluid_return": 0.04516129032258064,
+            "torque": 0.05161290322580645
+          }
+        },
+        {
+          "hole": "SD-P8-002",
+          "threshold": 0.5934046626035719,
+          "rates": {
+            "reference": 0.043209876543209874,
+            "vibration": 0.04938271604938271,
+            "injection_pressure": 0.08641975308641975,
+            "fluid_return": 0.08024691358024691,
+            "torque": 0.08024691358024691
+          }
+        },
+        {
+          "hole": "SD-P8-003",
+          "threshold": 0.589667443195411,
+          "rates": {
+            "reference": 0.03821656050955414,
+            "vibration": 0.07643312101910828,
+            "injection_pressure": 0.08280254777070063,
+            "fluid_return": 0.06369426751592357,
+            "torque": 0.044585987261146494
+          }
+        },
+        {
+          "hole": "SD-P8-004",
+          "threshold": 0.5950397795288608,
+          "rates": {
+            "reference": 0.024844720496894408,
+            "vibration": 0.055900621118012424,
+            "injection_pressure": 0.07453416149068323,
+            "fluid_return": 0.043478260869565216,
+            "torque": 0.043478260869565216
+          }
+        }
+      ]
+    },
+    "context": {
+      "rates": {
+        "reference": 0.029921259842519685,
+        "vibration": 0.27244094488188975,
+        "injection_pressure": 0.22362204724409449,
+        "fluid_return": 0.12125984251968504,
+        "torque": 0.8283464566929134
+      },
+      "folds": [
+        {
+          "hole": "SD-P8-001",
+          "threshold": 0.5815966276868512,
+          "rates": {
+            "reference": 0.04516129032258064,
+            "vibration": 0.4129032258064516,
+            "injection_pressure": 0.3032258064516129,
+            "fluid_return": 0.2,
+            "torque": 0.9419354838709677
+          }
+        },
+        {
+          "hole": "SD-P8-002",
+          "threshold": 0.59569454194997,
+          "rates": {
+            "reference": 0.024691358024691357,
+            "vibration": 0.2222222222222222,
+            "injection_pressure": 0.22839506172839505,
+            "fluid_return": 0.12962962962962962,
+            "torque": 0.8641975308641975
+          }
+        },
+        {
+          "hole": "SD-P8-003",
+          "threshold": 0.5934084567387083,
+          "rates": {
+            "reference": 0.025477707006369428,
+            "vibration": 0.31210191082802546,
+            "injection_pressure": 0.21019108280254778,
+            "fluid_return": 0.12101910828025478,
+            "torque": 0.7834394904458599
+          }
+        },
+        {
+          "hole": "SD-P8-004",
+          "threshold": 0.6022047935284325,
+          "rates": {
+            "reference": 0.024844720496894408,
+            "vibration": 0.14906832298136646,
+            "injection_pressure": 0.15527950310559005,
+            "fluid_return": 0.037267080745341616,
+            "torque": 0.7267080745341615
+          }
+        }
+      ]
+    }
+  },
+  "rf_selected": "teammate",
+  "anomaly_selected": "context",
+  "deployment_threshold": 0.5928273865321003
+}

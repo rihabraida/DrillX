@@ -1,0 +1,2 @@
+method,initial,retained,certified,timed_out,greedy_seconds,branch_seconds,metres_saved,refit_passed,L,mean_grade_change,E_S,rmse_gt,variance_ratio,local_p95,local_max
+greedy_plus_branch_and_bound,53,35,False,True,0.7134315339999375,25.006022282999993,844.4,False,0.02436249433144133,0.013588108089592306,0.04685528882388253,1.5851566185753767,1.1744428040719694,1.4937169087576316,2.0003594020237907

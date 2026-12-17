@@ -1,0 +1,191 @@
+seed,fold,model,config,inner_RMSE,inner_coverage,fallback
+2026,1,Original Hybrid,"{""family"":""Original Hybrid""}",6.517921303200916,0.8072916666666666,False
+2026,1,GP RBF,"{""family"":""GP RBF""}",5.477929499971636,0.859375,False
+2026,1,GP Matern15,"{""family"":""GP Matern15""}",4.700158653682428,0.8984375,False
+2026,1,GP Matern25,"{""family"":""GP Matern25""}",4.814478154303334,0.9166666666666666,False
+2026,1,Trend + GP RBF,"{""family"":""Trend + GP RBF""}",6.557172681359379,0.8776041666666666,False
+2026,1,Separable GP,"{""family"":""Separable GP"",""nu"":1.5}",5.023510167426501,0.953125,False
+2026,1,Layered GP,"{""family"":""Layered GP"",""nu"":2.5}",5.737116359906654,0.9088541666666666,False
+2026,1,Warped Hybrid GP,"{""degree"":2,""family"":""Warped Hybrid GP""}",6.389438263800446,0.8151041666666666,False
+2026,1,Warped Layered GP,"{""degree"":2,""family"":""Warped Layered GP"",""nu"":1.5}",5.845052273695167,0.9088541666666666,False
+2026,1,Empirical-profile GP,"{""family"":""Empirical-profile GP"",""rank"":5}",7.033025659644641,0.9427083333333334,False
+2026,1,Tuned Hybrid GP,"{""family"":""Tuned Hybrid GP"",""nu"":2.5,""start"":[100.0,100.0,8.0]}",5.675634943940552,0.8541666666666666,False
+2026,1,Universal Hybrid GP,"{""family"":""Universal Hybrid GP""}",5.7683110138264535,0.8307291666666666,False
+2026,1,IDW,"{""family"":""IDW"",""power"":3}",9.375901181653091,,False
+2026,1,RBF interpolation,"{""basis"":""cubic"",""family"":""RBF interpolation"",""smoothing"":0.0001}",4.140264063514181,,False
+2026,1,Ordinary Kriging (Matern),"{""family"":""Ordinary Kriging (Matern)""}",4.54847625520427,0.921875,False
+2026,1,Profile PCA + RBF,"{""basis"":""thin_plate_spline"",""family"":""Profile PCA + RBF"",""rank"":4}",6.566943123448619,,False
+2026,1,Hybrid + RBF blend,"{""basis"":""cubic"",""family"":""Hybrid + RBF blend"",""smoothing"":0.01,""weight"":0.25}",4.93475846544598,,False
+2026,1,Nested GP selector,"{""family"":""GP Matern25""}",4.814478154303334,0.9166666666666666,False
+2026,1,Nested point selector,"{""basis"":""cubic"",""family"":""RBF interpolation"",""smoothing"":0.0001}",4.140264063514181,,False
+2026,2,Original Hybrid,"{""family"":""Original Hybrid""}",4.8565493946111875,0.9270833333333334,False
+2026,2,GP RBF,"{""family"":""GP RBF""}",4.167602011423322,0.96875,False
+2026,2,GP Matern15,"{""family"":""GP Matern15""}",4.58904033972309,0.9401041666666666,False
+2026,2,GP Matern25,"{""family"":""GP Matern25""}",4.357880757048532,0.9635416666666666,False
+2026,2,Trend + GP RBF,"{""family"":""Trend + GP RBF""}",5.585497169837864,0.9166666666666666,False
+2026,2,Separable GP,"{""family"":""Separable GP"",""nu"":2.5}",4.1709584426830215,0.9869791666666666,False
+2026,2,Layered GP,"{""family"":""Layered GP"",""nu"":2.5}",5.621758090815154,0.953125,False
+2026,2,Warped Hybrid GP,"{""degree"":1,""family"":""Warped Hybrid GP""}",5.105120075026625,0.9114583333333334,False
+2026,2,Warped Layered GP,"{""degree"":1,""family"":""Warped Layered GP"",""nu"":1.5}",5.981138341210445,0.9557291666666666,False
+2026,2,Empirical-profile GP,"{""family"":""Empirical-profile GP"",""rank"":3}",5.60617664578633,0.9270833333333334,False
+2026,2,Tuned Hybrid GP,"{""family"":""Tuned Hybrid GP"",""nu"":1.5,""start"":[300.0,300.0,20.0]}",4.856532897834554,0.9270833333333334,False
+2026,2,Universal Hybrid GP,"{""family"":""Universal Hybrid GP""}",4.644931125346865,0.9375,False
+2026,2,IDW,"{""family"":""IDW"",""power"":3}",9.281179496921979,,False
+2026,2,RBF interpolation,"{""basis"":""cubic"",""family"":""RBF interpolation"",""smoothing"":0.0001}",3.755710744186128,,False
+2026,2,Ordinary Kriging (Matern),"{""family"":""Ordinary Kriging (Matern)""}",4.495832610675367,0.9557291666666666,False
+2026,2,Profile PCA + RBF,"{""basis"":""thin_plate_spline"",""family"":""Profile PCA + RBF"",""rank"":2}",5.966878906850144,,False
+2026,2,Hybrid + RBF blend,"{""basis"":""cubic"",""family"":""Hybrid + RBF blend"",""smoothing"":0.01,""weight"":0.75}",4.837967836944708,,False
+2026,2,Nested GP selector,"{""family"":""GP RBF""}",4.167602011423322,0.96875,False
+2026,2,Nested point selector,"{""basis"":""cubic"",""family"":""RBF interpolation"",""smoothing"":0.0001}",3.755710744186128,,False
+2026,3,Original Hybrid,"{""family"":""Original Hybrid""}",4.35473684886919,0.8958333333333334,False
+2026,3,GP RBF,"{""family"":""GP RBF""}",4.344553855669399,0.8776041666666666,False
+2026,3,GP Matern15,"{""family"":""GP Matern15""}",4.247705227037764,0.9375,False
+2026,3,GP Matern25,"{""family"":""GP Matern25""}",4.28483206905461,0.9427083333333334,False
+2026,3,Trend + GP RBF,"{""family"":""Trend + GP RBF""}",5.28032551588011,0.9244791666666666,False
+2026,3,Separable GP,"{""family"":""Separable GP"",""nu"":2.5}",4.0465475257795775,0.9791666666666666,False
+2026,3,Layered GP,"{""family"":""Layered GP"",""nu"":2.5}",4.985718875848915,0.9453125,False
+2026,3,Warped Hybrid GP,"{""degree"":1,""family"":""Warped Hybrid GP""}",4.5804355109125705,0.9114583333333334,False
+2026,3,Warped Layered GP,"{""degree"":1,""family"":""Warped Layered GP"",""nu"":1.5}",5.391895212858601,0.9375,False
+2026,3,Empirical-profile GP,"{""family"":""Empirical-profile GP"",""rank"":3}",5.269470063991241,0.9583333333333334,False
+2026,3,Tuned Hybrid GP,"{""family"":""Tuned Hybrid GP"",""nu"":1.5,""start"":[300.0,300.0,20.0]}",4.354766393346792,0.8958333333333334,False
+2026,3,Universal Hybrid GP,"{""family"":""Universal Hybrid GP""}",4.2485209561969315,0.9427083333333334,False
+2026,3,IDW,"{""family"":""IDW"",""power"":3}",8.431870681146652,,False
+2026,3,RBF interpolation,"{""basis"":""cubic"",""family"":""RBF interpolation"",""smoothing"":0.0001}",3.9112282637740274,,False
+2026,3,Ordinary Kriging (Matern),"{""family"":""Ordinary Kriging (Matern)""}",4.1734241977334445,0.9401041666666666,False
+2026,3,Profile PCA + RBF,"{""basis"":""thin_plate_spline"",""family"":""Profile PCA + RBF"",""rank"":2}",4.834364542044878,,False
+2026,3,Hybrid + RBF blend,"{""basis"":""thin_plate_spline"",""family"":""Hybrid + RBF blend"",""smoothing"":0.01,""weight"":0.75}",4.32967377226702,,False
+2026,3,Nested GP selector,"{""family"":""Separable GP"",""nu"":2.5}",4.0465475257795775,0.9791666666666666,False
+2026,3,Nested point selector,"{""basis"":""cubic"",""family"":""RBF interpolation"",""smoothing"":0.0001}",3.9112282637740274,,False
+2026,4,Original Hybrid,"{""family"":""Original Hybrid""}",6.110492816657214,0.8333333333333334,False
+2026,4,GP RBF,"{""family"":""GP RBF""}",5.439964142758316,0.84375,False
+2026,4,GP Matern15,"{""family"":""GP Matern15""}",4.7476400093846625,0.8776041666666666,False
+2026,4,GP Matern25,"{""family"":""GP Matern25""}",4.928697731138996,0.8854166666666666,False
+2026,4,Trend + GP RBF,"{""family"":""Trend + GP RBF""}",6.037053730436048,0.8411458333333334,False
+2026,4,Separable GP,"{""family"":""Separable GP"",""nu"":1.5}",4.2867975392376145,0.9635416666666666,False
+2026,4,Layered GP,"{""family"":""Layered GP"",""nu"":1.5}",5.359770423317194,0.921875,False
+2026,4,Warped Hybrid GP,"{""degree"":1,""family"":""Warped Hybrid GP""}",5.861875486490015,0.8229166666666666,False
+2026,4,Warped Layered GP,"{""degree"":2,""family"":""Warped Layered GP"",""nu"":1.5}",5.360151012468199,0.9010416666666666,False
+2026,4,Empirical-profile GP,"{""family"":""Empirical-profile GP"",""rank"":3}",6.798000441489763,0.8567708333333334,False
+2026,4,Tuned Hybrid GP,"{""family"":""Tuned Hybrid GP"",""nu"":2.5,""start"":[300.0,300.0,20.0]}",5.621179265487739,0.8541666666666666,False
+2026,4,Universal Hybrid GP,"{""family"":""Universal Hybrid GP""}",5.748149733087928,0.859375,False
+2026,4,IDW,"{""family"":""IDW"",""power"":3}",9.634617897391587,,False
+2026,4,RBF interpolation,"{""basis"":""cubic"",""family"":""RBF interpolation"",""smoothing"":0.0001}",3.972513785026123,,False
+2026,4,Ordinary Kriging (Matern),"{""family"":""Ordinary Kriging (Matern)""}",4.577043467627927,0.8854166666666666,False
+2026,4,Profile PCA + RBF,"{""basis"":""thin_plate_spline"",""family"":""Profile PCA + RBF"",""rank"":4}",6.2968405746947855,,False
+2026,4,Hybrid + RBF blend,"{""basis"":""cubic"",""family"":""Hybrid + RBF blend"",""smoothing"":0.01,""weight"":0.25}",4.959569393454454,,False
+2026,4,Nested GP selector,"{""family"":""Separable GP"",""nu"":1.5}",4.2867975392376145,0.9635416666666666,False
+2026,4,Nested point selector,"{""basis"":""cubic"",""family"":""RBF interpolation"",""smoothing"":0.0001}",3.972513785026123,,False
+2026,5,Original Hybrid,"{""family"":""Original Hybrid""}",5.285908121703185,0.9244791666666666,False
+2026,5,GP RBF,"{""family"":""GP RBF""}",5.65245989379472,0.9270833333333334,False
+2026,5,GP Matern15,"{""family"":""GP Matern15""}",4.771970195861839,0.9427083333333334,False
+2026,5,GP Matern25,"{""family"":""GP Matern25""}",5.001450604356384,0.9453125,False
+2026,5,Trend + GP RBF,"{""family"":""Trend + GP RBF""}",6.288871511385057,0.9192708333333334,False
+2026,5,Separable GP,"{""family"":""Separable GP"",""nu"":1.5}",4.834183703560856,0.9973958333333334,False
+2026,5,Layered GP,"{""family"":""Layered GP"",""nu"":1.5}",5.494894296141377,0.9635416666666666,False
+2026,5,Warped Hybrid GP,"{""degree"":2,""family"":""Warped Hybrid GP""}",4.848194004020331,0.9244791666666666,False
+2026,5,Warped Layered GP,"{""degree"":2,""family"":""Warped Layered GP"",""nu"":1.5}",5.485126318676986,0.9322916666666666,False
+2026,5,Empirical-profile GP,"{""family"":""Empirical-profile GP"",""rank"":3}",6.876811231210973,0.9036458333333334,False
+2026,5,Tuned Hybrid GP,"{""family"":""Tuned Hybrid GP"",""nu"":1.5,""start"":[100.0,100.0,8.0]}",5.007146205862583,0.953125,False
+2026,5,Universal Hybrid GP,"{""family"":""Universal Hybrid GP""}",4.773957839535705,0.9479166666666666,False
+2026,5,IDW,"{""family"":""IDW"",""power"":3}",9.276015009903288,,False
+2026,5,RBF interpolation,"{""basis"":""cubic"",""family"":""RBF interpolation"",""smoothing"":0.0001}",4.332899944928316,,False
+2026,5,Ordinary Kriging (Matern),"{""family"":""Ordinary Kriging (Matern)""}",4.618183980129044,0.9479166666666666,False
+2026,5,Profile PCA + RBF,"{""basis"":""thin_plate_spline"",""family"":""Profile PCA + RBF"",""rank"":4}",5.906678113819139,,False
+2026,5,Hybrid + RBF blend,"{""basis"":""cubic"",""family"":""Hybrid + RBF blend"",""smoothing"":0.01,""weight"":0.25}",4.733202025873753,,False
+2026,5,Nested GP selector,"{""family"":""GP Matern15""}",4.771970195861839,0.9427083333333334,False
+2026,5,Nested point selector,"{""basis"":""cubic"",""family"":""RBF interpolation"",""smoothing"":0.0001}",4.332899944928316,,False
+2027,1,Original Hybrid,"{""family"":""Original Hybrid""}",7.741963163562601,0.8177083333333334,False
+2027,1,GP RBF,"{""family"":""GP RBF""}",5.7319848417871,0.9322916666666666,False
+2027,1,GP Matern15,"{""family"":""GP Matern15""}",5.2201601715889225,0.8776041666666666,False
+2027,1,GP Matern25,"{""family"":""GP Matern25""}",5.5117019260120435,0.9010416666666666,False
+2027,1,Trend + GP RBF,"{""family"":""Trend + GP RBF""}",6.476430069200629,0.8828125,False
+2027,1,Separable GP,"{""family"":""Separable GP"",""nu"":1.5}",4.738707893838913,0.9739583333333334,False
+2027,1,Layered GP,"{""family"":""Layered GP"",""nu"":1.5}",5.520170956363885,0.9427083333333334,False
+2027,1,Warped Hybrid GP,"{""degree"":1,""family"":""Warped Hybrid GP""}",6.590305725070268,0.8359375,False
+2027,1,Warped Layered GP,"{""degree"":2,""family"":""Warped Layered GP"",""nu"":1.5}",5.657359254561846,0.8958333333333334,False
+2027,1,Empirical-profile GP,"{""family"":""Empirical-profile GP"",""rank"":5}",7.197560745432597,0.9036458333333334,False
+2027,1,Tuned Hybrid GP,"{""family"":""Tuned Hybrid GP"",""nu"":2.5,""start"":[300.0,300.0,20.0]}",6.382268781566491,0.8723958333333334,False
+2027,1,Universal Hybrid GP,"{""family"":""Universal Hybrid GP""}",6.331528661767335,0.859375,False
+2027,1,IDW,"{""family"":""IDW"",""power"":3}",9.41383006490901,,False
+2027,1,RBF interpolation,"{""basis"":""cubic"",""family"":""RBF interpolation"",""smoothing"":0.0001}",4.057254084663316,,False
+2027,1,Ordinary Kriging (Matern),"{""family"":""Ordinary Kriging (Matern)""}",4.9160687482089465,0.8958333333333334,False
+2027,1,Profile PCA + RBF,"{""basis"":""linear"",""family"":""Profile PCA + RBF"",""rank"":4}",7.254866526619727,,False
+2027,1,Hybrid + RBF blend,"{""basis"":""thin_plate_spline"",""family"":""Hybrid + RBF blend"",""smoothing"":0.01,""weight"":0.25}",5.257686082268833,,False
+2027,1,Nested GP selector,"{""family"":""Separable GP"",""nu"":1.5}",4.738707893838913,0.9739583333333334,False
+2027,1,Nested point selector,"{""basis"":""cubic"",""family"":""RBF interpolation"",""smoothing"":0.0001}",4.057254084663316,,False
+2027,2,Original Hybrid,"{""family"":""Original Hybrid""}",4.905280250050718,0.90625,False
+2027,2,GP RBF,"{""family"":""GP RBF""}",5.459157760145234,0.9270833333333334,False
+2027,2,GP Matern15,"{""family"":""GP Matern15""}",5.065051698208904,0.9140625,False
+2027,2,GP Matern25,"{""family"":""GP Matern25""}",5.1519967697342235,0.9244791666666666,False
+2027,2,Trend + GP RBF,"{""family"":""Trend + GP RBF""}",6.686728719250833,0.8802083333333334,False
+2027,2,Separable GP,"{""family"":""Separable GP"",""nu"":1.5}",5.066379620972115,0.9791666666666666,False
+2027,2,Layered GP,"{""family"":""Layered GP"",""nu"":2.5}",6.139828287102934,0.9114583333333334,False
+2027,2,Warped Hybrid GP,"{""degree"":1,""family"":""Warped Hybrid GP""}",5.975773996220093,0.8880208333333334,False
+2027,2,Warped Layered GP,"{""degree"":1,""family"":""Warped Layered GP"",""nu"":1.5}",6.8375750163267455,0.8854166666666666,False
+2027,2,Empirical-profile GP,"{""family"":""Empirical-profile GP"",""rank"":3}",7.864112534023522,0.9114583333333334,False
+2027,2,Tuned Hybrid GP,"{""family"":""Tuned Hybrid GP"",""nu"":1.5,""start"":[300.0,300.0,20.0]}",4.905280250050718,0.90625,False
+2027,2,Universal Hybrid GP,"{""family"":""Universal Hybrid GP""}",4.916612764894906,0.9140625,False
+2027,2,IDW,"{""family"":""IDW"",""power"":3}",9.380853875958163,,False
+2027,2,RBF interpolation,"{""basis"":""cubic"",""family"":""RBF interpolation"",""smoothing"":0.0001}",4.018740112459849,,False
+2027,2,Ordinary Kriging (Matern),"{""family"":""Ordinary Kriging (Matern)""}",4.8106183825449,0.921875,False
+2027,2,Profile PCA + RBF,"{""basis"":""linear"",""family"":""Profile PCA + RBF"",""rank"":2}",8.942237289485059,,False
+2027,2,Hybrid + RBF blend,"{""basis"":""cubic"",""family"":""Hybrid + RBF blend"",""smoothing"":0.01,""weight"":0.75}",4.811344122096899,,False
+2027,2,Nested GP selector,"{""family"":""Original Hybrid""}",4.905280250050718,0.90625,False
+2027,2,Nested point selector,"{""basis"":""cubic"",""family"":""RBF interpolation"",""smoothing"":0.0001}",4.018740112459849,,False
+2027,3,Original Hybrid,"{""family"":""Original Hybrid""}",6.212479916464469,0.9140625,False
+2027,3,GP RBF,"{""family"":""GP RBF""}",6.593798394265997,0.9192708333333334,False
+2027,3,GP Matern15,"{""family"":""GP Matern15""}",6.434909943287824,0.890625,False
+2027,3,GP Matern25,"{""family"":""GP Matern25""}",6.647680803584658,0.9270833333333334,False
+2027,3,Trend + GP RBF,"{""family"":""Trend + GP RBF""}",6.943968069744014,0.890625,False
+2027,3,Separable GP,"{""family"":""Separable GP"",""nu"":1.5}",5.89841997808777,0.9947916666666666,False
+2027,3,Layered GP,"{""family"":""Layered GP"",""nu"":2.5}",6.505975966706508,0.9427083333333334,False
+2027,3,Warped Hybrid GP,"{""degree"":1,""family"":""Warped Hybrid GP""}",7.231616185536588,0.921875,False
+2027,3,Warped Layered GP,"{""degree"":2,""family"":""Warped Layered GP"",""nu"":1.5}",6.644685064710547,0.8828125,False
+2027,3,Empirical-profile GP,"{""family"":""Empirical-profile GP"",""rank"":5}",6.919738271529092,0.8880208333333334,False
+2027,3,Tuned Hybrid GP,"{""family"":""Tuned Hybrid GP"",""nu"":1.5,""start"":[300.0,300.0,20.0]}",6.212492566462361,0.9140625,False
+2027,3,Universal Hybrid GP,"{""family"":""Universal Hybrid GP""}",5.580588601424365,0.9401041666666666,False
+2027,3,IDW,"{""family"":""IDW"",""power"":3}",8.547753989852353,,False
+2027,3,RBF interpolation,"{""basis"":""cubic"",""family"":""RBF interpolation"",""smoothing"":0.0001}",5.388025578037623,,False
+2027,3,Ordinary Kriging (Matern),"{""family"":""Ordinary Kriging (Matern)""}",6.1399403046912155,0.9088541666666666,False
+2027,3,Profile PCA + RBF,"{""basis"":""linear"",""family"":""Profile PCA + RBF"",""rank"":2}",8.56630375861537,,False
+2027,3,Hybrid + RBF blend,"{""basis"":""thin_plate_spline"",""family"":""Hybrid + RBF blend"",""smoothing"":0.01,""weight"":0.5}",6.078910921669233,,False
+2027,3,Nested GP selector,"{""family"":""Universal Hybrid GP""}",5.580588601424365,0.9401041666666666,False
+2027,3,Nested point selector,"{""basis"":""cubic"",""family"":""RBF interpolation"",""smoothing"":0.0001}",5.388025578037623,,False
+2027,4,Original Hybrid,"{""family"":""Original Hybrid""}",6.172300777518972,0.84375,False
+2027,4,GP RBF,"{""family"":""GP RBF""}",5.056614735031086,0.9270833333333334,False
+2027,4,GP Matern15,"{""family"":""GP Matern15""}",4.2305794480025165,0.9192708333333334,False
+2027,4,GP Matern25,"{""family"":""GP Matern25""}",4.479290823794937,0.9322916666666666,False
+2027,4,Trend + GP RBF,"{""family"":""Trend + GP RBF""}",6.108010255005441,0.8880208333333334,False
+2027,4,Separable GP,"{""family"":""Separable GP"",""nu"":2.5}",5.05467003466209,0.9791666666666666,False
+2027,4,Layered GP,"{""family"":""Layered GP"",""nu"":2.5}",5.494760829063255,0.9270833333333334,False
+2027,4,Warped Hybrid GP,"{""degree"":2,""family"":""Warped Hybrid GP""}",5.630332428079693,0.8880208333333334,False
+2027,4,Warped Layered GP,"{""degree"":2,""family"":""Warped Layered GP"",""nu"":1.5}",5.8504245675503395,0.8854166666666666,False
+2027,4,Empirical-profile GP,"{""family"":""Empirical-profile GP"",""rank"":3}",6.57155763992545,0.8515625,False
+2027,4,Tuned Hybrid GP,"{""family"":""Tuned Hybrid GP"",""nu"":2.5,""start"":[100.0,100.0,8.0]}",5.38876086325373,0.890625,False
+2027,4,Universal Hybrid GP,"{""family"":""Universal Hybrid GP""}",5.564238140241142,0.8619791666666666,False
+2027,4,IDW,"{""family"":""IDW"",""power"":3}",9.813564423916201,,False
+2027,4,RBF interpolation,"{""basis"":""thin_plate_spline"",""family"":""RBF interpolation"",""smoothing"":0.0001}",4.142119575765485,,False
+2027,4,Ordinary Kriging (Matern),"{""family"":""Ordinary Kriging (Matern)""}",4.1153141490734,0.9192708333333334,False
+2027,4,Profile PCA + RBF,"{""basis"":""thin_plate_spline"",""family"":""Profile PCA + RBF"",""rank"":4}",5.835713066647122,,False
+2027,4,Hybrid + RBF blend,"{""basis"":""thin_plate_spline"",""family"":""Hybrid + RBF blend"",""smoothing"":0.01,""weight"":0.25}",4.491394018428634,,False
+2027,4,Nested GP selector,"{""family"":""GP Matern15""}",4.2305794480025165,0.9192708333333334,False
+2027,4,Nested point selector,"{""family"":""Ordinary Kriging (Matern)""}",4.1153141490734,0.9192708333333334,False
+2027,5,Original Hybrid,"{""family"":""Original Hybrid""}",10.906157454947614,0.8177083333333334,False
+2027,5,GP RBF,"{""family"":""GP RBF""}",6.287436030700527,0.9427083333333334,False
+2027,5,GP Matern15,"{""family"":""GP Matern15""}",5.481367012685963,0.9557291666666666,False
+2027,5,GP Matern25,"{""family"":""GP Matern25""}",5.827696158722465,0.9609375,False
+2027,5,Trend + GP RBF,"{""family"":""Trend + GP RBF""}",7.122677289844167,0.9166666666666666,False
+2027,5,Separable GP,"{""family"":""Separable GP"",""nu"":1.5}",5.218176196548583,0.9895833333333334,False
+2027,5,Layered GP,"{""family"":""Layered GP"",""nu"":2.5}",5.929726271386753,0.953125,False
+2027,5,Warped Hybrid GP,"{""degree"":1,""family"":""Warped Hybrid GP""}",9.418055154298267,0.8489583333333334,False
+2027,5,Warped Layered GP,"{""degree"":1,""family"":""Warped Layered GP"",""nu"":1.5}",6.478964741767994,0.9296875,False
+2027,5,Empirical-profile GP,"{""family"":""Empirical-profile GP"",""rank"":5}",8.130757482512324,0.8671875,False
+2027,5,Tuned Hybrid GP,"{""family"":""Tuned Hybrid GP"",""nu"":1.5,""start"":[100.0,100.0,8.0]}",9.46463631217989,0.8541666666666666,False
+2027,5,Universal Hybrid GP,"{""family"":""Universal Hybrid GP""}",7.869088437330596,0.8619791666666666,False
+2027,5,IDW,"{""family"":""IDW"",""power"":3}",9.694860974102284,,False
+2027,5,RBF interpolation,"{""basis"":""cubic"",""family"":""RBF interpolation"",""smoothing"":0.0001}",4.307500612763431,,False
+2027,5,Ordinary Kriging (Matern),"{""family"":""Ordinary Kriging (Matern)""}",5.175378392647674,0.9609375,False
+2027,5,Profile PCA + RBF,"{""basis"":""linear"",""family"":""Profile PCA + RBF"",""rank"":4}",10.558109498839102,,False
+2027,5,Hybrid + RBF blend,"{""basis"":""cubic"",""family"":""Hybrid + RBF blend"",""smoothing"":0.01,""weight"":0.25}",6.614137772622688,,False
+2027,5,Nested GP selector,"{""family"":""Separable GP"",""nu"":1.5}",5.218176196548583,0.9895833333333334,False
+2027,5,Nested point selector,"{""basis"":""cubic"",""family"":""RBF interpolation"",""smoothing"":0.0001}",4.307500612763431,,False

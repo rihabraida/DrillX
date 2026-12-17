@@ -1,0 +1,57 @@
+{
+  "confirmation": 3,
+  "rules": [
+    {
+      "code": "fluid_loss",
+      "conditions": [
+        [
+          "fluid_return",
+          "lt",
+          40
+        ]
+      ],
+      "message": "Inspect fluid circulation and possible losses."
+    },
+    {
+      "code": "blockage",
+      "conditions": [
+        [
+          "injection_pressure",
+          "gt",
+          47.9
+        ]
+      ],
+      "message": "Review injection circuit for possible blockage."
+    },
+    {
+      "code": "stuck_tool",
+      "conditions": [
+        [
+          "penetration_rate",
+          "lt",
+          1
+        ],
+        [
+          "torque",
+          "gt",
+          350
+        ]
+      ],
+      "message": "Request operator inspection for possible stuck tool."
+    },
+    {
+      "code": "deviation",
+      "conditions": [
+        [
+          "inclination",
+          "deviation",
+          [
+            -90,
+            3
+          ]
+        ]
+      ],
+      "message": "Review drilling orientation."
+    }
+  ]
+}

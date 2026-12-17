@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+database/*
+!database/README.md
+results/*
+!results/README.md
+modules/planning/retrospective/data
+modules/planning/prospective/data
+modules/drilling/data
+modules/diagraphie/Diagraphie/source

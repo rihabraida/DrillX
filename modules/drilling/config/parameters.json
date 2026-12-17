@@ -1,0 +1,99 @@
+[
+  {
+    "id": "penetration_rate",
+    "label": "Vitesse d'avancement",
+    "unit": "m/h",
+    "aliases": [
+      "Vitesse d'avancement (m/h)"
+    ]
+  },
+  {
+    "id": "rotation",
+    "label": "Rotation",
+    "unit": "tr/min",
+    "aliases": [
+      "Rotation (tr/min)"
+    ]
+  },
+  {
+    "id": "thrust",
+    "label": "Poussée sur l’outil",
+    "unit": "kN",
+    "aliases": [
+      "Poussée sur l’outil (kN)",
+      "Poussée sur l'outil (kN)"
+    ]
+  },
+  {
+    "id": "torque",
+    "label": "Couple",
+    "unit": "N·m",
+    "aliases": [
+      "Couple (N·m)"
+    ]
+  },
+  {
+    "id": "rotation_pressure",
+    "label": "Pression de rotation",
+    "unit": "bar",
+    "aliases": [
+      "Pression de rotation (bar)"
+    ]
+  },
+  {
+    "id": "injection_flow",
+    "label": "Débit d'injection",
+    "unit": "L/min",
+    "aliases": [
+      "Débit d'injection (L/min)"
+    ]
+  },
+  {
+    "id": "injection_pressure",
+    "label": "Pression d'injection",
+    "unit": "bar",
+    "aliases": [
+      "Pression d'injection (bar)"
+    ]
+  },
+  {
+    "id": "fluid_return",
+    "label": "Retour de fluide",
+    "unit": "%",
+    "aliases": [
+      "Retour de fluide (%)"
+    ]
+  },
+  {
+    "id": "vibration",
+    "label": "Vibrations",
+    "unit": "g RMS",
+    "aliases": [
+      "Vibrations (g RMS)"
+    ]
+  },
+  {
+    "id": "fuel_consumption",
+    "label": "Carburant",
+    "unit": "L/h",
+    "aliases": [
+      "Carburant (L/h)"
+    ]
+  },
+  {
+    "id": "inclination",
+    "label": "Inclinaison",
+    "unit": "°",
+    "aliases": [
+      "Inclinaison (°)"
+    ]
+  },
+  {
+    "id": "azimuth",
+    "label": "Azimut",
+    "unit": "°",
+    "aliases": [
+      "Azimut (°)"
+    ]
+  }
+]

@@ -1,0 +1,29 @@
+{
+  "metrics": {
+    "L": 0.11966854599573545,
+    "mean_grade_change": 0.07223306609404727,
+    "E_S": 0.20927780067942725,
+    "rmse_gt": 7.080056471635769,
+    "variance_ratio": 1.0027572099352209,
+    "local_p95": 1.2753414914580445,
+    "local_max": 1.4972734699596506
+  },
+  "limits": {
+    "L": 0.1,
+    "mean_grade_change": 0.1,
+    "E_S": 0.1,
+    "variance_ratio": 1.25,
+    "local_p95": 1.5,
+    "local_max": 3.0
+  },
+  "passed": false,
+  "checks": {
+    "L": false,
+    "mean_grade_change": true,
+    "E_S": false,
+    "variance_ratio": true,
+    "local_p95": true,
+    "local_max": true
+  },
+  "note": "Independent refit; not included in fixed-reference optimality certificate."
+}

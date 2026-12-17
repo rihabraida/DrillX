@@ -1,0 +1,42 @@
+{
+  "initial": [
+    "AG03",
+    "AG09",
+    "AG13",
+    "AG14",
+    "AG19"
+  ],
+  "test": [
+    "AG01",
+    "AG04",
+    "AG12",
+    "AG20"
+  ],
+  "candidate_ids": [
+    "AG02",
+    "AG05",
+    "AG06",
+    "AG07",
+    "AG08",
+    "AG10",
+    "AG11",
+    "AG15",
+    "AG16",
+    "AG17",
+    "AG18"
+  ],
+  "fold": 1,
+  "seed": 42,
+  "model": "Hybrid",
+  "batch_size": 1,
+  "max_additions": null,
+  "rounds": 11,
+  "grid_points": 264,
+  "grid_scope": "within non-test collars, historical known geometry",
+  "target": "latent log-grade",
+  "update": "fixed",
+  "min_gain": 0.0,
+  "relative_gain": 0.0,
+  "elbow": false,
+  "target_reduction": 0.8
+}

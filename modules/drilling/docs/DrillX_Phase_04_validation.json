@@ -1,0 +1,10 @@
+{
+  "reference_rows": 635,
+  "available": 635,
+  "unavailable": 0,
+  "mse_mae": 0.25313295671277375,
+  "mse_max": 0.4989284804307772,
+  "ucs_mae": 0.024573686305519413,
+  "ucs_max": 0.049961939895013074,
+  "class_matches": 634
+}

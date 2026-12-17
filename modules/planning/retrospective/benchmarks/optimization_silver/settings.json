@@ -1,0 +1,83 @@
+{
+  "tolerances": {
+    "L": 0.1,
+    "mean_grade_change": 0.1,
+    "E_S": 0.1,
+    "variance_ratio": 1.25,
+    "local_p95": 1.5,
+    "local_max": 3.0
+  },
+  "sources": [
+    "drillgp.TOL",
+    "hybrid_study.main local variance bounds"
+  ],
+  "objective": "L",
+  "full_kernel": "0.595**2 * RBF(length_scale=[286, 282, 18.3]) + 1.18**2 * Matern(length_scale=[1.49e+03, 1.48e+03, 101], nu=1.5) + WhiteKernel(noise_level=0.00289)",
+  "log_theta": [
+    -1.0387590556547348,
+    5.656107654677492,
+    5.642165046308782,
+    2.907399197918488,
+    0.32449216488863125,
+    7.305798962779803,
+    7.302171172410556,
+    4.618595366385942,
+    -5.847482532111403
+  ],
+  "common_setup_seconds": 1.5882699059984589,
+  "repeats": 3,
+  "widths": [
+    2,
+    5,
+    10,
+    20
+  ],
+  "python": "3.14.10",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "sklearn": "1.10.0",
+  "blas": [
+    {
+      "user_api": "openmp",
+      "internal_api": "openmp",
+      "num_threads": 1,
+      "prefix": "libgomp",
+      "filepath": "/home/aya/Documents/drillxproject/.venv/lib/python3.14/site-packages/scikit_learn.libs/libgomp-6a29c32d.so.1.0.0",
+      "version": null
+    },
+    {
+      "user_api": "blas",
+      "internal_api": "openblas",
+      "num_threads": 1,
+      "prefix": "libscipy_openblas",
+      "filepath": "/home/aya/Documents/drillxproject/.venv/lib/python3.14/site-packages/numpy.libs/libscipy_openblas64_-4b78795a.so",
+      "version": "0.3.34.237.2",
+      "threading_layer": "pthreads",
+      "architecture": "Haswell"
+    },
+    {
+      "user_api": "blas",
+      "internal_api": "openblas",
+      "num_threads": 1,
+      "prefix": "libscipy_openblas",
+      "filepath": "/home/aya/Documents/drillxproject/.venv/lib/python3.14/site-packages/scipy.libs/libscipy_openblas-5f890258.so",
+      "version": "0.3.31.dev",
+      "threading_layer": "pthreads",
+      "architecture": "Haswell"
+    }
+  ],
+  "exhaustive_sizes": [
+    1,
+    2,
+    17,
+    18,
+    19
+  ],
+  "random_seeds": [
+    100,
+    199
+  ],
+  "pruned_roots": 1413,
+  "certificate_max_abs_metric_error": 1.191402532185748e-11,
+  "certificate_direct_checks": 1656
+}

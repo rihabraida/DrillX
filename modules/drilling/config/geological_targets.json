@@ -1,0 +1,1 @@
+{"enabled":true,"rules":[{"id":"PHOSPHATE_END","source_layers":["Phosphate meuble"],"target_layers":["Calcaire"],"confirmation_intervals":2,"message":"Couche calcaire atteinte. Vérifier la nécessité de poursuivre le forage."}]}

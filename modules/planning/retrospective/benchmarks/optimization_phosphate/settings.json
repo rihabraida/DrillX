@@ -1,0 +1,19 @@
+{
+  "reference": "team_log",
+  "holes": 53,
+  "samples": 1366,
+  "grid_points": 384,
+  "setup_seconds": 15.646558459000005,
+  "kernel": "0.706**2 * RBF(length_scale=[506, 297, 9.16]) + 0.664**2 * Matern(length_scale=[3e+03, 3e+03, 1], nu=1.5) + WhiteKernel(noise_level=0.111)",
+  "limits": {
+    "L": 0.1,
+    "mean_grade_change": 0.1,
+    "E_S": 0.1,
+    "variance_ratio": 1.25,
+    "local_p95": 1.5,
+    "local_max": 3.0
+  },
+  "matched_prefix_levels": 2,
+  "prefix_speedup": 136.33462105490733,
+  "scope": "Legacy flattened-coordinate BPL reference; previous layer alignment used all 53 holes. This does not validate prospective prediction. Exact full-site B&B deliberately not benchmarked, no global minima certified. Other search timings single trials."
+}

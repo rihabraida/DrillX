@@ -1,0 +1,165 @@
+{
+  "initial_n": 15,
+  "minimum_n": 15,
+  "retained": [
+    "AG01",
+    "AG03",
+    "AG04",
+    "AG06",
+    "AG07",
+    "AG10",
+    "AG11",
+    "AG13",
+    "AG14",
+    "AG15",
+    "AG16",
+    "AG17",
+    "AG18",
+    "AG19",
+    "AG20"
+  ],
+  "removed": [
+    "AG02",
+    "AG05",
+    "AG08",
+    "AG09",
+    "AG12"
+  ],
+  "metrics": {
+    "L": 0.03323191863470971,
+    "mean_grade_change": 0.0022572147258322402,
+    "E_S": 0.012500003773469277,
+    "rmse_gt": 0.1531572881647723,
+    "variance_ratio": 1.0830523809544277,
+    "local_p95": 1.288045463662089,
+    "local_max": 1.3919769815359242
+  },
+  "limits": {
+    "L": 0.1,
+    "mean_grade_change": 0.1,
+    "E_S": 0.1,
+    "variance_ratio": 1.25,
+    "local_p95": 1.5,
+    "local_max": 3.0
+  },
+  "beam_width": 1,
+  "beam_evaluations": 210,
+  "total_unique_evaluations": 1717,
+  "exact_cache_hits": 82,
+  "beam_seconds": 0.12072594099993239,
+  "exact_seconds": 4.2889298129999816,
+  "direct_verification_seconds": 17.23361725899997,
+  "coverage": {
+    "1": {
+      "visited": 0,
+      "variance_excluded": 20,
+      "cardinality_excluded": 0
+    },
+    "2": {
+      "visited": 0,
+      "variance_excluded": 190,
+      "cardinality_excluded": 0
+    },
+    "3": {
+      "visited": 0,
+      "variance_excluded": 1140,
+      "cardinality_excluded": 0
+    },
+    "4": {
+      "visited": 0,
+      "variance_excluded": 4845,
+      "cardinality_excluded": 0
+    },
+    "5": {
+      "visited": 0,
+      "variance_excluded": 15504,
+      "cardinality_excluded": 0
+    },
+    "6": {
+      "visited": 0,
+      "variance_excluded": 38760,
+      "cardinality_excluded": 0
+    },
+    "7": {
+      "visited": 0,
+      "variance_excluded": 77520,
+      "cardinality_excluded": 0
+    },
+    "8": {
+      "visited": 0,
+      "variance_excluded": 125970,
+      "cardinality_excluded": 0
+    },
+    "9": {
+      "visited": 0,
+      "variance_excluded": 167960,
+      "cardinality_excluded": 0
+    },
+    "10": {
+      "visited": 0,
+      "variance_excluded": 184756,
+      "cardinality_excluded": 0
+    },
+    "11": {
+      "visited": 0,
+      "variance_excluded": 167960,
+      "cardinality_excluded": 0
+    },
+    "12": {
+      "visited": 0,
+      "variance_excluded": 125970,
+      "cardinality_excluded": 0
+    },
+    "13": {
+      "visited": 0,
+      "variance_excluded": 77520,
+      "cardinality_excluded": 0
+    },
+    "14": {
+      "visited": 156,
+      "variance_excluded": 38604,
+      "cardinality_excluded": 0
+    },
+    "15": {
+      "visited": 380,
+      "variance_excluded": 14946,
+      "cardinality_excluded": 178
+    },
+    "16": {
+      "visited": 394,
+      "variance_excluded": 4202,
+      "cardinality_excluded": 249
+    },
+    "17": {
+      "visited": 235,
+      "variance_excluded": 745,
+      "cardinality_excluded": 160
+    },
+    "18": {
+      "visited": 80,
+      "variance_excluded": 64,
+      "cardinality_excluded": 46
+    },
+    "19": {
+      "visited": 15,
+      "variance_excluded": 0,
+      "cardinality_excluded": 5
+    },
+    "20": {
+      "visited": 1,
+      "variance_excluded": 0,
+      "cardinality_excluded": 0
+    }
+  },
+  "certified": true,
+  "timed_out": false,
+  "search_limit_seconds": null,
+  "objective": "minimum cardinality only",
+  "dataset": "silver",
+  "initial_count": 20,
+  "algorithm": "Greedy + Branch-and-Bound (team, width=1)",
+  "metres_saved": 600.0,
+  "grid_points": 720,
+  "scope": "Fixed fitted latent-log reference on the team grid; no claim of true deposit accuracy.",
+  "kernel": "0.595**2 * RBF(length_scale=[286, 282, 18.3]) + 1.18**2 * Matern(length_scale=[1.49e+03, 1.48e+03, 101], nu=1.5) + WhiteKernel(noise_level=0.00289)"
+}

@@ -1,0 +1,45 @@
+{
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51
+  ],
+  "initial_n": 5,
+  "methods": [
+    "ivr",
+    "mi"
+  ],
+  "limits": {
+    "L": 0.1,
+    "mean_grade_change": 0.1,
+    "E_S": 0.1,
+    "variance_ratio": 1.25,
+    "local_p95": 1.5,
+    "local_max": 3.0
+  },
+  "reference_grid_points": 720,
+  "reference_log_theta": [
+    -1.0387590556547348,
+    5.656107654677492,
+    5.642165046308782,
+    2.907399197918488,
+    0.32449216488863125,
+    7.305798962779803,
+    7.302171172410556,
+    4.618595366385942,
+    -5.847482532111403
+  ],
+  "certified_minimum": 15,
+  "scope": "Historical preservation only: all 20 holes are available candidates, no independent held-out test.",
+  "acquisition": "Initial-only fitted kernel; fixed conditioning, geometry-only candidates; no evaluator feedback, full path recorded.",
+  "evaluation": "Archived 20-hole kernel applied to each acquired subset; first pass identified retrospectively.",
+  "timing": "Cumulative acquisition scoring time only; excludes initial fitting, conditioning, evaluation and plotting.",
+  "uncertainty80": "Acquisition variance relative to initial GP, on common grid and all-20 pool; not identical to the separate held-out simulation."
+}
