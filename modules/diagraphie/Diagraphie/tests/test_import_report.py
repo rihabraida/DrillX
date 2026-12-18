@@ -168,6 +168,25 @@ class ImportReportApiTests(unittest.TestCase):
     def call(self, path, body=None):
         return urlopen(Request(self.base+path, data=json.dumps(body).encode() if isinstance(body, dict) else body), timeout=20)
 
+    def test_measurement_excel_exports_applied_values_and_missing_cells(self):
+        original = workbook(rows=[['0', '1.2', '10', '5'], ['0.1', '', '20', '']])
+        dataset = json.load(self.call('/api/upload?filename=Final_UP.xlsx', original))
+        route = '/api/datasets/'+dataset['id']
+        dataset = json.load(self.call(route+'/process', {
+            'expected_revision': 1,
+            'actions': [{'kind': 'replace', 'scope': 'sample', 'sample': dataset['raw'][0]['sample'],
+                         'field': 'U_ppm', 'value': 45, 'reason': 'Validated reading'}]}))
+        response = self.call(route+'/export/xlsx')
+        self.assertIn('spreadsheetml.sheet', response.headers['Content-Type'])
+        self.assertIn('Final_measurements.xlsx', response.headers['Content-Disposition'])
+        exported = acquisition.parse_workbook(response.read(), 'Final_UP.xlsx')
+        for actual, expected in zip(exported['raw'], dataset['processed']):
+            for key in ('depth_m', 'K_pct', 'U_ppm', 'Th_ppm'):
+                self.assertEqual(actual[key], expected[key])
+        self.assertEqual(exported['raw'][0]['U_ppm'], 45)
+        self.assertEqual(exported['raw'][1]['Th_ppm'], None)
+        self.assertEqual(json.load(self.call(route))['raw'][0]['U_ppm'], 10)
+
     def test_excel_image_header_report_and_bundle_roundtrip(self):
         original = workbook()
         dataset = json.load(self.call('/api/upload?filename=F2_UP.xlsx', original));route = '/api/datasets/'+dataset['id']

@@ -113,7 +113,7 @@ function renderMode() {
   $('#workspace-view').dataset.mode=state.step;
   $('#page-title').textContent={upload:'Upload',correct:'Correct & visualize',export:'Generate'}[state.step];
   $('#stage-indicator').textContent=`Step ${steps.indexOf(state.step)+1} of 3`;
-  $('#step-description').textContent={upload:'Import TFD, CSV or Excel measurements, or digitize a plot image.',correct:'Check and correct the log, then see its lithology, P₂O₅ and interval predictions in the Prédictions tab.',export:'Download corrected measurements, predictions, plots and the global survey report.'}[state.step];
+  $('#step-description').textContent={upload:'Import TFD, CSV or Excel measurements, or digitize a plot image.',correct:'Check and correct the log, then see its lithology, P₂O₅ and interval predictions in the Prédictions tab.',export:'Download measurement Excel, plot images and the global survey report.'}[state.step];
   $('#new-file').hidden=state.step==='upload';
   if(!state.data)return;
   renderViewerHeading();
@@ -611,52 +611,37 @@ function saveBlob(blob,filename) {
   const url=URL.createObjectURL(blob),link=document.createElement('a');
   link.href=url;link.download=filename;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);
 }
-function summaryPairs() {
-  const d=state.data;
-  return [['Hole / run',`${d.metadata.hole_id} / ${d.metadata.run_id}`],['Measurements',d.raw.length],['Depth shift',`${fmt(d.options.depth_shift)} m`],
-    ['Smoothing',d.options.smooth_m?`${fmt(d.options.smooth_m)} m`:'None'],['Despike',d.options.despike?'Hampel · 7 samples':'Off'],
-    ['Manual corrections',d.edits.length],['Saved revision',d.history.length],['Flagged samples',d.processed.filter(r=>r.qc_flags.length).length]];
-}
 function renderResult() {
   renderReportBuilder();
   $('#result-subtitle').textContent=`${state.data.metadata.hole_id} / ${state.data.metadata.run_id} · ${state.data.processed.length} measurements · revision ${state.data.history.length}`;
-  $('#result-summary').innerHTML=summaryPairs().map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('');
-  $('[data-export="spectra"]').disabled=!state.data.spectra.some(Boolean);
-  const app=state.data.predictions?.application;
-  const current=predictionsCurrent()??Boolean(app&&app.processing_revision===state.data.history.length);
-  $('[data-export="predictions"]').disabled=!current;
-  $('[data-export="svg"]').disabled=!current||!predictionsReady();
-  $('#prediction-export-note').hidden=current&&predictionsReady();
-  $('#prediction-export-note').textContent=!app?'Predictions are unavailable: no trained model was applied to this log.':!current?'Corrections changed the log: open the Prédictions tab to recalculate the predictions before downloading them.':'Open the Prédictions tab once to prepare the prediction plot.';
-}
-function predictionSvgExport() {
-  const svg=targetTracksSVG();if(!svg)return toast('Open the Prédictions tab to prepare the prediction plot.',true);
-  saveBlob(new Blob([svg],{type:'image/svg+xml;charset=utf-8'}),`${state.data.metadata.hole_id.replace(/[^a-z0-9_-]/gi,'_')}_predictions_${currentPredictionView()}.svg`);
-}
-function exportHeatmap() {
-  const canvas=document.createElement('canvas');canvas.width=1400;canvas.height=420;
-  const kind=state.data.spectra.some(Boolean)?'spectra':'stabilized';drawHeatmap(canvas,kind,false);
-  return {canvas,kind};
 }
 async function pngExport() {
-  await busy('Rendering your log and spectrum…',async()=>{
-    const svg=svgTracks(true),url=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));
+  await busy('Rendering the final log and prediction plots…',async()=>{
+    await openPhosphate();
+    const plots=[['Final measured curves · GR, K, U and Th',svgTracks(true)]];
+    const predicted=predictionsCurrent()&&predictionsReady()?targetTracksSVG():'';
+    if(predicted)plots.push(['Prediction plot · '+{lithology:'lithology',p2o5:'P₂O₅',intervals:'intervals'}[currentPredictionView()],predicted]);
+    const width=1800,padding=60,contentWidth=width-2*padding,images=[];
     try{
-      const image=new Image();await new Promise((resolve,reject)=>{image.onload=resolve;image.onerror=()=>reject(new Error('The chart image could not be rendered.'));image.src=url;});
-      const canvas=document.createElement('canvas');canvas.width=1800;canvas.height=2160;
-      const ctx=canvas.getContext('2d');ctx.fillStyle='white';ctx.fillRect(0,0,1800,2160);
-      ctx.fillStyle='#203b3c';ctx.font='38px Arial';ctx.fillText(`DrillX · ${state.data.metadata.hole_id} / ${state.data.metadata.run_id}`,70,70);
-      ctx.fillStyle='#7c8f74';ctx.font='20px Arial';ctx.fillText(`${state.data.raw.length} measurements · Revision ${state.data.history.length} · Depth in metres`,70,111);
-      ctx.drawImage(image,30,145,1740,1373);
-      const heat=exportHeatmap();ctx.fillStyle='#203b3c';ctx.font='26px Arial';ctx.fillText(heat.kind==='spectra'?'Original spectrum · raw channels':'Original stabilized spectrum · bins',70,1590);
-      ctx.drawImage(heat.canvas,120,1630,1600,330);
-      ctx.fillStyle='#7c8f74';ctx.font='18px Arial';ctx.fillText('Depth increases downward · channel / bin index → · log intensity',120,2000);
-      ctx.fillText('GR and TFD interpretation require validation against acquisition software.',70,2055);
-      ctx.fillText('Spectra unchanged.',70,2090);
+      for(const [title,svg] of plots){
+        const root=new DOMParser().parseFromString(svg,'image/svg+xml').documentElement;
+        const bounds=root.getAttribute('viewBox').trim().split(/\s+/).map(Number);
+        const url=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));
+        const item={title,url,height:Math.round(contentWidth*bounds[3]/bounds[2]),image:new Image()};images.push(item);
+        await new Promise((resolve,reject)=>{item.image.onload=resolve;item.image.onerror=()=>reject(new Error('The plot image could not be rendered.'));item.image.src=url;});
+      }
+      const canvas=document.createElement('canvas');canvas.width=width;canvas.height=210+images.reduce((total,item)=>total+item.height+85,0)+95;
+      const ctx=canvas.getContext('2d');ctx.fillStyle='white';ctx.fillRect(0,0,width,canvas.height);
+      ctx.fillStyle='#203b3c';ctx.font='38px Arial';ctx.fillText(`DrillX · ${state.data.metadata.hole_id} / ${state.data.metadata.run_id}`,padding,65);
+      ctx.fillStyle='#627c68';ctx.font='21px Arial';ctx.fillText(`${state.data.processed.length} measurements · Applied revision ${state.data.history.length} · Depth in metres`,padding,110);
+      let top=175;
+      for(const item of images){ctx.fillStyle='#203b3c';ctx.font='26px Arial';ctx.fillText(item.title,padding,top);ctx.drawImage(item.image,padding,top+25,contentWidth,item.height);top+=item.height+85;}
+      ctx.fillStyle='#627c68';ctx.font='19px Arial';ctx.fillText('Depth increases downward · Predictions use the applied measurements.',padding,top+10);
+      ctx.fillText('Lithology and P₂O₅ are model predictions; confirm them through geological review and laboratory assays.',padding,top+42);
       const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
       if(!blob)throw new Error('Image generation failed.');
-      saveBlob(blob,`${state.data.metadata.hole_id.replace(/[^a-z0-9_-]/gi,'_')}_log.png`);
-    }finally{URL.revokeObjectURL(url);}
+      saveBlob(blob,`${state.data.metadata.hole_id.replace(/[^a-z0-9_-]/gi,'_')}_plots.png`);
+    }finally{for(const item of images)URL.revokeObjectURL(item.url);}
   });
 }
 renderIcons();
@@ -747,16 +732,12 @@ $('#remove-manual-override').addEventListener('click',()=>{
   cancelCorrectionEdit();queueCorrection(action);
 });
 $('#manual-edit-list').addEventListener('click',e=>{const item=e.target.closest('[data-sample]');if(!item)return;select(state.data.raw.findIndex(r=>r.sample===Number(item.dataset.sample)));openEdit(item.dataset.field);});
-$('#download-bundle').addEventListener('click',()=>download('zip'));
 $$('[data-export]').forEach(el=>el.addEventListener('click',()=>{
   const kind=el.dataset.export;
   if(kind==='png')return pngExport();
-  if(kind==='svg')return predictionSvgExport();
-  if(kind==='predictions')return download('predictions',predictionsReady()?'?'+new URLSearchParams({threshold:String(predictionThreshold())}):'');
   if(kind==='pdf')return previewReport(true);
   download(kind);
 }));
-$('#xyz-form').addEventListener('submit',e=>{e.preventDefault();const q=new URLSearchParams({x:$('#collar-x').value,y:$('#collar-y').value,z:$('#collar-z').value});download('xyz','?'+q);});
 window.addEventListener('beforeunload',e=>{if(state.dirty){e.preventDefault();e.returnValue='';}});
 async function restore() {
   let id;try{id=localStorage.getItem('drillx-dataset');}catch{}

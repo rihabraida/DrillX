@@ -476,3 +476,4 @@ body.sidebar-open{overflow:hidden}
 .report-source-images>summary{font-size:11px;color:var(--green);cursor:pointer;margin-bottom:12px}
 .report-source-images>summary span{font-size:10px;color:var(--muted);margin-left:8px}
 @media(max-width:700px){.global-report-card>.panel-heading{flex-direction:column;gap:16px}.report-primary-actions{justify-content:flex-start;width:100%}.report-primary-actions .button{flex:1}}
+.simple-downloads .export-options{margin-top:20px}

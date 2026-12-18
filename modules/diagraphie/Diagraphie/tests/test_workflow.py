@@ -181,12 +181,13 @@ class ApiTests(unittest.TestCase):
         for removed in ('units-view', 'lab-view', 'phosphate-view', 'interpretation-form', 'Coming soon', 'Planned'):
             self.assertNotIn(removed, page)
 
-    def test_generate_is_the_only_download_place(self):
+    def test_generate_lists_only_three_download_choices(self):
         page = self.request('/').read().decode()
         self.assertEqual(sorted(re.findall(r'data-export="([a-z]+)"', page)),
-                         sorted(['csv', 'predictions', 'svg', 'png', 'pdf', 'spectra', 'json']))
-        downloads = page[:page.index('id="export-view"')]
-        self.assertNotIn('↓</button>', downloads)
+                         sorted(['xlsx', 'png', 'pdf']))
+        export_view = page[page.index('id="export-view"'):]
+        for removed in ('/export/csv', '/export/xyz', '/export/zip', '/export/spectra', '/export/json', '/export/svg'):
+            self.assertNotIn(removed, export_view)
 
     def test_dynamic_preview_apply_and_stale_drafts(self):
         data = json.load(self.request('/api/upload?filename=preview.csv', b'depth_m,K_pct,U_ppm\n0,1,2\n0.1,3,4\n0.2,5,6\n'))

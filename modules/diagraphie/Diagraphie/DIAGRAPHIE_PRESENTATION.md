@@ -20,7 +20,18 @@ For example, **30 ppm → approximately 10.7% predicted P₂O₅** with this ref
 
 The result is a phosphate prediction along the borehole. A user-selected threshold highlights potentially phosphatic intervals to help the geologist prioritize review and sampling.
 
-**Demo evidence:** on 80 reserved test intervals from a 400-interval simulated F1 dataset, **R² = 0.934** and **mean absolute error = 1.63 P₂O₅ percentage points**. These results still require validation against real field data and laboratory assays.
+**Validation benchmark:** 400 simulated F1 intervals: 318 for training, 80 in a held-out depth block and 2 removed as a buffer. Both baselines below use only training data.
+
+| Test metric | Simple baseline | DrillX model |
+| --- | --- | --- |
+| P₂O₅ MAE (percentage points) | 9.72 — training mean | **1.63** |
+| P₂O₅ RMSE (percentage points) | 10.50 — training mean | **2.67** |
+| P₂O₅ R² | −0.022 | **0.934** |
+| Lithology accuracy | 40% — training majority class | **100% (80/80)** |
+
+The P₂O₅ model reduces MAE by **83.3%** against the constant baseline on this test block. MAE 1.63 means an average absolute difference of 1.63 P₂O₅ percentage points; it is not a relative error of 1.63%. R² is not a classification accuracy or an error percentage. The lithology test contains **only Phosphorite (32) and Calcaire marneux (48)**, although training covers six classes. These internal simulated-data scores require validation on independent real boreholes and laboratory assays.
+
+**Why these choices:** linear regression makes the U–P₂O₅ calibration easy to explain and inspect. A nearest-centroid classifier gives a simple lithology reference model; standardizing K/U/Th with training-only statistics prevents their different scales from dominating the distances. Holding out a depth block and removing a boundary buffer reduces leakage between neighboring intervals. The saved models are reused after corrections and for new acquisitions, keeping predictions consistent.
 
 ## 3. Other strong points
 

@@ -21,7 +21,7 @@ if __package__ in (None, ""):
 from Diagraphie.drillx.parser import CURVES, DataError, attach_spectra, parse_csv, parse_tfd
 from Diagraphie.drillx.processing import apply, finite
 from Diagraphie.drillx.correction_plan import check_revision, preview_plan
-from Diagraphie.drillx import model_store, prediction, acquisition, attachments, reporting
+from Diagraphie.drillx import model_store, prediction, acquisition, attachments, reporting, exports
 
 ROOT = Path(__file__).resolve().parent
 DATA_DIR = ROOT / ".drillx" / "datasets"
@@ -251,6 +251,8 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send(dataset)
             kind = match[2]
             name = re.sub(r"[^a-zA-Z0-9_-]", "_", dataset["metadata"]["hole_id"])[:60] or "drillx"
+            if kind == "xlsx":
+                return self.send(exports.measurement_workbook(dataset), content_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", filename=name + "_measurements.xlsx")
             if kind == "csv":
                 return self.send(table_csv(dataset["processed"]), content_type="text/csv; charset=utf-8", filename=name + "_corrected.csv")
             if kind == 'report':
